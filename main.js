@@ -42,6 +42,10 @@ function createWindow() {
       webviewTag: true
     }
   });
+  // Auto-grant microphone permission for Skydive AI voice input
+  session.defaultSession.setPermissionRequestHandler((_, permission, callback) => {
+    callback(permission === 'media' || permission === 'microphone' || permission === 'audioCapture' || permission === 'notifications');
+  });
   mainWin.loadFile('index.html');
 
   // Real downloads from browser/YouTube saved straight to PC Downloads folder

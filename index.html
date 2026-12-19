@@ -2873,13 +2873,13 @@
     }
     const mdHtml = (t) => esc(t).replace(/^### (.*)$/gm,'<h4>$1</h4>').replace(/^## (.*)$/gm,'<h3>$1</h3>').replace(/^# (.*)$/gm,'<h2>$1</h2>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/^- \[x\] (.*)$/gm,'<div>☑ $1</div>').replace(/^- \[ \] (.*)$/gm,'<div>☐ $1</div>').replace(/\n/g,'<br>');
     function render() {
-      const list = state.notes.filter(n => !q || n.title.toLowerCase().includes(q.toLowerCase()) || n.body.toLowerCase().includes(q.toLowerCase())).sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0) || b.updated - a.updated);
+      const list = state.notes.filter(n => { if (!q) return true; const ql = q.toLowerCase(); return String(n.title||'').toLowerCase().includes(ql) || String(n.body ?? n.content ?? '').toLowerCase().includes(ql); }).sort((a,b) => (b.pinned?1:0)-(a.pinned?1:0) || (b.updated||0) - (a.updated||0));
       const cur = state.notes.find(n => n.id === activeId) || list[0] || null;
-      if (cur) activeId = cur.id;
+      if (cur) { activeId = cur.id; if (cur.body === undefined) cur.body = String(cur.content || ''); if (cur.title === undefined) cur.title = 'Untitled'; }
       body.innerHTML = `<div class="app-shell">
         <div style="width:205px;border-right:1px solid var(--border);display:flex;flex-direction:column;background:rgba(0,0,0,0.08);">
           <div style="padding:8px;display:flex;gap:6px;"><input class="field" id="${win.id}-nq" placeholder="Search..." value="${esc(q)}" style="padding:4px 8px;font-size:11.5px;"/><button class="btn btn-primary btn-sm" id="${win.id}-add">+</button></div>
-          <div style="flex:1;overflow-y:auto;padding:0 6px 8px;display:flex;flex-direction:column;gap:4px;">${list.map(n => `<button class="card" data-nid="${n.id}" style="text-align:left;cursor:pointer;padding:8px;border-color:${cur?.id===n.id?'var(--accent)':'var(--border)'};"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.pinned?'★ ':''}${esc(n.title||'Untitled')}</div><div style="font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(n.body.slice(0,34)||'Empty')}</div></button>`).join('')}</div>
+          <div style="flex:1;overflow-y:auto;padding:0 6px 8px;display:flex;flex-direction:column;gap:4px;">${list.map(n => `<button class="card" data-nid="${n.id}" style="text-align:left;cursor:pointer;padding:8px;border-color:${cur?.id===n.id?'var(--accent)':'var(--border)'};"><div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.pinned?'★ ':''}${esc(n.title||'Untitled')}</div><div style="font-size:10.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(String(n.body ?? n.content ?? '').slice(0,34)||'Empty')}</div></button>`).join('')}</div>
         </div>
         <div class="app-main" style="padding:0;">
           ${cur ? `<div class="toolbar"><input id="${win.id}-nt" value="${esc(cur.title)}" style="flex:1;border:none;outline:none;background:transparent;font-size:14.5px;font-weight:600;"/><button class="btn btn-sm" data-md="**bold**">B</button><button class="btn btn-sm" data-md="\n- [ ] task">☐</button><button class="btn btn-sm" id="${win.id}-pv">${preview?'Edit':'Preview'}</button><button class="btn btn-sm" id="${win.id}-ex">.md</button><button class="btn btn-sm btn-danger" id="${win.id}-dl">${UI.trash(13)}</button></div>
@@ -4768,7 +4768,7 @@
       } else if (c.startsWith('note:')) {
         const text = cmd.slice(5).trim();
         if (text) {
-          const n = { id: uid('n'), title: text.slice(0, 28), content: text, updated: Date.now() };
+          const n = { id: uid('note'), title: text.slice(0, 28), tag: 'Skydive', pinned: false, updated: Date.now(), body: text };
           state.notes.unshift(n); dbPut('notes', n);
           return `Created note: "${n.title}".`;
         }
@@ -4849,14 +4849,58 @@
 
     const toggleMic = () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { notify('Voice Unavailable', 'Your browser does not support SpeechRecognition.'); return; }
-      if (listening && recog) { recog.stop(); return; }
-      recog = new SR(); recog.lang = 'en-US'; recog.interimResults = false; recog.maxAlternatives = 1;
-      recog.onstart = () => { listening = true; render(); };
-      recog.onend = () => { listening = false; render(); };
-      recog.onerror = () => { listening = false; render(); };
-      recog.onresult = (e) => { const txt = e.results?.[0]?.[0]?.transcript; if (txt) send(txt); };
-      try { recog.start(); } catch {}
+      if (!SR) {
+        msgs.push({ role: 'ai', text: 'Voice recognition is not supported in this browser. Try Chrome or Edge!' });
+        render(); return;
+      }
+      if (listening && recog) { try { recog.stop(); } catch {} return; }
+      recog = new SR();
+      recog.lang = 'en-US';
+      recog.interimResults = true;
+      recog.continuous = false;
+      recog.maxAlternatives = 1;
+      let finalText = '';
+      recog.onstart = () => {
+        listening = true;
+        render();
+        const inp = document.getElementById(`${win.id}-in`);
+        if (inp) inp.placeholder = 'Listening... speak now!';
+      };
+      recog.onresult = (e) => {
+        let interim = '';
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          const piece = e.results[i][0].transcript;
+          if (e.results[i].isFinal) finalText += piece;
+          else interim += piece;
+        }
+        const liveTxt = (finalText + interim).trim();
+        const inp = document.getElementById(`${win.id}-in`);
+        if (inp) inp.value = liveTxt;
+      };
+      recog.onerror = (ev) => {
+        listening = false;
+        const msg = ev.error === 'not-allowed'
+          ? 'Microphone access blocked. Allow microphone permission in your browser/Windows settings and try again.'
+          : ev.error === 'audio-capture'
+            ? 'No microphone detected. Check that your mic is plugged in.'
+            : ev.error === 'no-speech'
+              ? 'No speech heard — click the mic and speak clearly.'
+              : `Voice error: ${ev.error}`;
+        msgs.push({ role: 'ai', text: msg });
+        render();
+      };
+      recog.onend = () => {
+        listening = false;
+        const inp = document.getElementById(`${win.id}-in`);
+        const toSend = (finalText || (inp ? inp.value : '')).trim();
+        if (toSend) { send(toSend); }
+        else { render(); }
+      };
+      try { recog.start(); } catch (err) {
+        listening = false;
+        msgs.push({ role: 'ai', text: `Could not start mic: ${err.message}` });
+        render();
+      }
     };
 
     const render = () => {
