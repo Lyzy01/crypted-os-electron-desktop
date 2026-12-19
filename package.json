@@ -1,0 +1,31 @@
+{
+  "name": "crypted-os-desktop",
+  "productName": "CRYPTED OS",
+  "version": "8.0.0",
+  "description": "CRYPTED OS 8.0 FINAL \u2014 Your Digital Space. Your Rules. (Windows Desktop Edition)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.cryptedos.desktop",
+    "productName": "CRYPTED OS",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "files": [
+      "index.html",
+      "main.js",
+      "preload.js",
+      "package.json"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
