@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0f1422" />
-<title>CRYPTED OS 10.0 FINAL — Your Digital Space. Your Rules.</title>
+<title>CRYPTED OS 11.0 — Your Digital Space. Your Rules.</title>
 <style>
   :root {
     --accent: #38bdf8;
@@ -594,7 +594,7 @@
     object-fit: cover; z-index: 0; pointer-events: none; display: none;
   }
   #wp-video.active { display: block; }
-  /* Skydive AI (Groq Voice & Task Assistant) */
+  /* Crypt AI (Groq Voice & Task Assistant) */
   @keyframes skyPulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.55); transform: scale(1); }
     50% { box-shadow: 0 0 0 12px rgba(56,189,248,0); transform: scale(1.06); }
@@ -1269,8 +1269,16 @@
       icon: (s=34) => badgeIcon('linear-gradient(135deg,#4f46e5,#ec4899)', iconSvg('<polygon points="12 3 21 20 12 16 3 20 12 3"/>','#e0e7ff',24), s) },
     { id: 'racer3d', name: 'Neon Racer 3D', category: 'Games', version: '1.0.0', desc: 'OutRun-style pseudo-3D curved synthwave highway racer with hills, traffic & nitro boost.', size: [660, 470], min: [480, 350], core: false, desktop: false, multi: false, storeOnly: true,
       icon: (s=34) => badgeIcon('linear-gradient(135deg,#f97316,#7c2d12)', iconSvg('<path d="M4 18 10 6h4l6 12"/><path d="M12 8v10"/>','#fed7aa',24), s) },
-    { id: 'skydive', name: 'Skydive AI', category: 'Productivity', version: '1.0.0', desc: 'Groq-powered voice assistant that listens, speaks back & executes real CRYPTED OS tasks.', size: [460, 560], min: [360, 420], core: true, desktop: true, multi: false,
-      icon: (s=34) => badgeIcon('linear-gradient(135deg,#06b6d4,#6366f1)', iconSvg('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>','#fff',24), s) }
+    { id: 'skydive', name: 'Crypt AI', category: 'Productivity', version: '2.0.0', desc: 'Groq Whisper + GPT-OSS-20B voice assistant that listens, speaks back & executes real CRYPTED OS tasks.', size: [460, 560], min: [360, 420], core: true, desktop: true, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#06b6d4,#6366f1)', iconSvg('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>','#fff',24), s) },
+    { id: 'radio', name: 'Lo-Fi Radio', category: 'Media', version: '1.0.0', desc: 'Offline procedural ambient & cyber chill radio synthesizer with 3 live stations.', size: [420, 320], min: [340, 270], core: false, desktop: false, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#8b5cf6,#3b82f6)', iconSvg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3"/>','#e0e7ff',24), s) },
+    { id: 'weather', name: 'Weather', category: 'Utilities', version: '1.0.0', desc: 'Live local weather powered by Open-Meteo (free, no API key needed).', size: [420, 380], min: [340, 310], core: false, desktop: false, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#0ea5e9,#2563eb)', iconSvg('<path d="M17.5 19H7a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17 10.5a3.5 3.5 0 0 1 .5 8.5Z"/>','#fef08a',24), s) },
+    { id: 'screenshot', name: 'Screenshot', category: 'Utilities', version: '1.0.0', desc: 'Capture your screen/tab as a PNG and preview or save it immediately.', size: [500, 380], min: [380, 300], core: false, desktop: false, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#10b981,#0f766e)', iconSvg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>','#ccfbf1',24), s) },
+    { id: 'webappmaker', name: 'Web App Pin', category: 'Productivity', version: '1.0.0', desc: 'Pin any website (YouTube, Discord, Spotify, TikTok) as a custom app inside CRYPTED OS.', size: [460, 420], min: [380, 340], core: false, desktop: false, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#f43f5e,#9333ea)', iconSvg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>','#ffe4e6',24), s) }
   ];
   const getApp = (id) => APP_REGISTRY.find(a => a.id === id);
 
@@ -2118,7 +2126,7 @@
       explorer: mountExplorer, settings: mountSettings, browser: mountBrowser, terminal: mountTerminal,
       notes: mountNotes, calculator: mountCalculator, calendar: mountCalendar, clock: mountClock,
       media: mountMedia, photos: mountPhotos, taskmgr: mountTaskManager, store: mountAppStore,
-      code: mountCodeEditor, paint: mountPaint, game2048: mount2048, minesweeper: mountMinesweeper, beatmaker: mountBeatMaker, virustest: mountVirusTest, snake: mountSnake, defrag: mountDefrag, regedit: mountRegEdit, achievements: mountAchievements, docs: mountDocsWiki, splitterm: mountSplitTerm, flappy: mountFlappy, tetris: mountTetris, recorder: mountRecorder, maze3d: mountMaze3D, stardrift3d: mountStarDrift3D, racer3d: mountRacer3D, skydive: mountSkydiveAI
+      code: mountCodeEditor, paint: mountPaint, game2048: mount2048, minesweeper: mountMinesweeper, beatmaker: mountBeatMaker, virustest: mountVirusTest, snake: mountSnake, defrag: mountDefrag, regedit: mountRegEdit, achievements: mountAchievements, docs: mountDocsWiki, splitterm: mountSplitTerm, flappy: mountFlappy, tetris: mountTetris, recorder: mountRecorder, maze3d: mountMaze3D, stardrift3d: mountStarDrift3D, racer3d: mountRacer3D, skydive: mountSkydiveAI, radio: mountRadio, weather: mountWeather, screenshot: mountScreenshot, webappmaker: mountWebAppMaker
     })[win.appId]?.(body, win);
   }
 
@@ -2360,7 +2368,7 @@
       } else if (tab === 'system') {
         html = `<h3 style="margin:0 0 12px;">Local Profile & Lock Screen PIN</h3>
           <div class="card" style="margin-bottom:10px;"><label style="font-size:12px;font-weight:600;">Display Name</label><div style="display:flex;gap:8px;margin-top:6px;"><input class="field" id="${win.id}-pn" value="${esc(p.profileName)}"/><button class="btn btn-primary" id="${win.id}-ps">Save</button></div></div>
-          <div class="card"><label style="font-size:12px;font-weight:600;">Local Lock Screen PIN (optional, convenience lock only)</label><div style="display:flex;gap:8px;margin-top:6px;"><input class="field" type="password" id="${win.id}-pin" placeholder="Leave blank for no PIN" value="${esc(p.lockPin)}"/><button class="btn btn-primary" id="${win.id}-pins">Set PIN</button><button class="btn" id="${win.id}-locknow">Lock Now</button></div></div><div class="card" style="margin-top:10px;"><label style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;"><span>Background "Krypt" wake word (listen even when Skydive AI is closed)</span><input type="checkbox" id="${win.id}-wkset" ${p.wakeWord?'checked':''}/></label></div>`;
+          <div class="card"><label style="font-size:12px;font-weight:600;">Local Lock Screen PIN (optional, convenience lock only)</label><div style="display:flex;gap:8px;margin-top:6px;"><input class="field" type="password" id="${win.id}-pin" placeholder="Leave blank for no PIN" value="${esc(p.lockPin)}"/><button class="btn btn-primary" id="${win.id}-pins">Set PIN</button><button class="btn" id="${win.id}-locknow">Lock Now</button></div></div><div class="card" style="margin-top:10px;"><label style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;"><span>Background "Krypt" wake word (listen even when Crypt AI is closed)</span><input type="checkbox" id="${win.id}-wkset" ${p.wakeWord?'checked':''}/></label></div>`;
       } else if (tab === 'specs') {
         const sp = getSystemSpecs();
         html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -3239,7 +3247,7 @@
   function mountAppStore(body, win) {
     let view = 'discover', cat = 'All', q = '', detailId = null, installing = {};
     const cats = ['All','System','Productivity','Utilities','Media','Internet','Developer','Games'];
-    const RATINGS = { explorer:'4.9', browser:'4.7', terminal:'4.9', notes:'4.8', settings:'4.9', calculator:'4.7', calendar:'4.6', clock:'4.7', media:'4.8', photos:'4.8', taskmgr:'4.8', store:'4.9', code:'4.9', paint:'4.7', game2048:'4.9', minesweeper:'4.8', beatmaker:'4.8', virustest:'5.0', snake:'4.9', defrag:'4.8', regedit:'4.9', achievements:'5.0', docs:'4.9', splitterm:'4.9', flappy:'4.8', tetris:'4.9', recorder:'4.7', maze3d:'5.0', stardrift3d:'4.9', racer3d:'5.0', skydive:'5.0' };
+    const RATINGS = { explorer:'4.9', browser:'4.7', terminal:'4.9', notes:'4.8', settings:'4.9', calculator:'4.7', calendar:'4.6', clock:'4.7', media:'4.8', photos:'4.8', taskmgr:'4.8', store:'4.9', code:'4.9', paint:'4.7', game2048:'4.9', minesweeper:'4.8', beatmaker:'4.8', virustest:'5.0', snake:'4.9', defrag:'4.8', regedit:'4.9', achievements:'5.0', docs:'4.9', splitterm:'4.9', flappy:'4.8', tetris:'4.9', recorder:'4.7', maze3d:'5.0', stardrift3d:'4.9', racer3d:'5.0', skydive:'5.0', radio:'4.9', weather:'4.9', screenshot:'4.8', webappmaker:'5.0' };
 
     function installWithAnim(id) {
       if (installing[id] !== undefined) return;
@@ -4727,7 +4735,7 @@
     let model = 'openai/gpt-oss-20b'; try { model = localStorage.getItem('cryp_groq_model') || model; } catch {}
     let speakReplies = true;
     let showCfg = !apiKey;
-    let msgs = [{ role: 'ai', text: `Hey ${state.prefs.profileName || 'Kim'}! I'm Skydive AI. Click the mic or type a command (e.g. "open terminal", "dark mode", "matrix rain", "create note hello")—or add your Groq API key for full AI chat.` }];
+    let msgs = [{ role: 'ai', text: `Hey ${state.prefs.profileName || 'Kim'}! I'm Crypt AI. Click the mic or type a command (e.g. "open terminal", "dark mode", "matrix rain", "create note hello")—or add your Groq API key for full AI chat.` }];
     let recog = null, listening = false;
 
     const speak = (txt) => {
@@ -4768,7 +4776,7 @@
       } else if (c.startsWith('note:')) {
         const text = cmd.slice(5).trim();
         if (text) {
-          const n = { id: uid('note'), title: text.slice(0, 28), tag: 'Skydive', pinned: false, updated: Date.now(), body: text };
+          const n = { id: uid('note'), title: text.slice(0, 28), tag: 'Crypt AI', pinned: false, updated: Date.now(), body: text };
           state.notes.unshift(n); dbPut('notes', n);
           return `Created note: "${n.title}".`;
         }
@@ -4817,7 +4825,7 @@
 
       msgs.push({ role: 'ai', text: 'Thinking...' }); render();
       try {
-        const sys = `You are Skydive AI, the built-in voice assistant for CRYPTED OS (user: ${state.prefs.profileName || 'Kim'}). Keep replies short, friendly, and conversational. When the user wants an OS action, append ONE tag at the end: [[ACTION:open:<appId>]], [[ACTION:theme:<dark|light|contrast>]], [[ACTION:matrix:toggle]], [[ACTION:rgb:toggle]], [[ACTION:refresh]], [[ACTION:lock]], [[ACTION:sleep]], [[ACTION:bios]], [[ACTION:reboot]], [[ACTION:specs]], [[ACTION:note:<text>]], or [[ACTION:search:<query>]]. Valid appIds: ${APP_REGISTRY.map(a=>a.id).join(', ')}.`;
+        const sys = `You are Crypt AI, the built-in voice assistant for CRYPTED OS (user: ${state.prefs.profileName || 'Kim'}). Keep replies short, friendly, and conversational. When the user wants an OS action, append ONE tag at the end: [[ACTION:open:<appId>]], [[ACTION:theme:<dark|light|contrast>]], [[ACTION:matrix:toggle]], [[ACTION:rgb:toggle]], [[ACTION:refresh]], [[ACTION:lock]], [[ACTION:sleep]], [[ACTION:bios]], [[ACTION:reboot]], [[ACTION:specs]], [[ACTION:note:<text>]], or [[ACTION:search:<query>]]. Valid appIds: ${APP_REGISTRY.map(a=>a.id).join(', ')}.`;
         const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${apiKey}` },
@@ -4847,10 +4855,65 @@
       render();
     };
 
-    const toggleMic = () => {
+    let mediaRec = null, audioChunks = [], mediaStream = null;
+    const toggleMic = async () => {
+      if (listening && mediaRec && mediaRec.state === 'recording') {
+        try { mediaRec.stop(); } catch {}
+        return;
+      }
+      if (apiKey && navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== 'undefined') {
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRec = new MediaRecorder(mediaStream);
+          mediaRec.ondataavailable = e => { if (e.data.size) audioChunks.push(e.data); };
+          mediaRec.onstart = () => {
+            listening = true; render();
+            const inp = document.getElementById(`${win.id}-in`);
+            if (inp) inp.placeholder = 'Recording for Groq Whisper... click 🎤 to stop & send';
+          };
+          mediaRec.onstop = async () => {
+            listening = false;
+            mediaStream?.getTracks().forEach(t => t.stop());
+            const inp = document.getElementById(`${win.id}-in`);
+            if (inp) inp.value = 'Transcribing with Groq Whisper...';
+            try {
+              const blob = new Blob(audioChunks, { type: mediaRec.mimeType || 'audio/webm' });
+              const fd = new FormData();
+              fd.append('file', blob, 'voice.webm');
+              fd.append('model', 'whisper-large-v3-turbo');
+              const res = await fetch('https://api.groq.com/openai/v1/audio/transcriptions', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${apiKey}` },
+                body: fd
+              });
+              const data = await res.json();
+              if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
+              const txt = (data.text || '').trim();
+              if (txt) {
+                if (inp) inp.value = txt;
+                send(txt);
+              } else {
+                if (inp) inp.value = '';
+                msgs.push({ role: 'ai', text: 'Did not hear anything — try speaking closer to the mic.' });
+                render();
+              }
+            } catch (err) {
+              if (inp) inp.value = '';
+              msgs.push({ role: 'ai', text: `Whisper error: ${err.message}` });
+              render();
+            }
+          };
+          mediaRec.start();
+          return;
+        } catch (err) {
+          listening = false;
+        }
+      }
+
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        msgs.push({ role: 'ai', text: 'Voice recognition is not supported in this browser. Try Chrome or Edge!' });
+        msgs.push({ role: 'ai', text: 'Add your Groq API key in ⚙ for reliable Whisper voice input, or allow mic access in Chrome/Edge.' });
         render(); return;
       }
       if (listening && recog) { try { recog.stop(); } catch {} return; }
@@ -4861,8 +4924,7 @@
       recog.maxAlternatives = 1;
       let finalText = '';
       recog.onstart = () => {
-        listening = true;
-        render();
+        listening = true; render();
         const inp = document.getElementById(`${win.id}-in`);
         if (inp) inp.placeholder = 'Listening... speak now!';
       };
@@ -4873,28 +4935,19 @@
           if (e.results[i].isFinal) finalText += piece;
           else interim += piece;
         }
-        const liveTxt = (finalText + interim).trim();
         const inp = document.getElementById(`${win.id}-in`);
-        if (inp) inp.value = liveTxt;
+        if (inp) inp.value = (finalText + interim).trim();
       };
       recog.onerror = (ev) => {
         listening = false;
-        const msg = ev.error === 'not-allowed'
-          ? 'Microphone access blocked. Allow microphone permission in your browser/Windows settings and try again.'
-          : ev.error === 'audio-capture'
-            ? 'No microphone detected. Check that your mic is plugged in.'
-            : ev.error === 'no-speech'
-              ? 'No speech heard — click the mic and speak clearly.'
-              : `Voice error: ${ev.error}`;
-        msgs.push({ role: 'ai', text: msg });
+        msgs.push({ role: 'ai', text: ev.error === 'not-allowed' ? 'Microphone blocked — allow mic permission and try again.' : `Voice error: ${ev.error}` });
         render();
       };
       recog.onend = () => {
         listening = false;
         const inp = document.getElementById(`${win.id}-in`);
         const toSend = (finalText || (inp ? inp.value : '')).trim();
-        if (toSend) { send(toSend); }
-        else { render(); }
+        if (toSend) send(toSend); else render();
       };
       try { recog.start(); } catch (err) {
         listening = false;
@@ -4908,7 +4961,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div style="display:flex;align-items:center;gap:8px;">
             ${getApp('skydive').icon(28)}
-            <div><strong style="font-size:13.5px;">Skydive AI</strong><div style="font-size:10.5px;color:var(--text-muted);">${apiKey ? 'Groq Connected' : 'Offline Task Mode'} · Ctrl+Shift+A</div></div>
+            <div><strong style="font-size:13.5px;">Crypt AI</strong><div style="font-size:10.5px;color:var(--text-muted);">${apiKey ? 'Groq Connected' : 'Offline Task Mode'} · Ctrl+Shift+A</div></div>
           </div>
           <div style="display:flex;gap:6px;">
             <button class="btn btn-sm ${window.__kryptWakeOn?'btn-primary':''}" id="${win.id}-wk" title="Toggle Krypt/Crypt wake word">${window.__kryptWakeOn ? '👂 Krypt ON' : '👂 Krypt'}</button>
@@ -4932,7 +4985,7 @@
         </div>
         <div style="display:flex;gap:6px;align-items:center;">
           <button class="btn btn-primary sky-mic-btn ${listening?'listening':''}" id="${win.id}-mic" title="Voice command" style="border-radius:50%;width:40px;height:40px;padding:0;justify-content:center;flex-shrink:0;">🎤</button>
-          <input class="field" id="${win.id}-in" placeholder="${listening ? 'Listening...' : 'Ask Skydive or say a task...'}" style="flex:1;" />
+          <input class="field" id="${win.id}-in" placeholder="${listening ? 'Listening...' : 'Ask Crypt AI or say a task...'}" style="flex:1;" />
           <button class="btn btn-primary" id="${win.id}-snd">Send</button>
         </div>
       </div>`;
@@ -4949,7 +5002,7 @@
         apiKey = document.getElementById(`${win.id}-gk`).value.trim();
         model = document.getElementById(`${win.id}-gm`).value;
         try { localStorage.setItem('cryp_groq_key', apiKey); localStorage.setItem('cryp_groq_model', model); } catch {}
-        showCfg = false; notify('Skydive AI', apiKey ? 'Groq API key saved locally!' : 'Key cleared.'); render();
+        showCfg = false; notify('Crypt AI', apiKey ? 'Groq API key saved locally!' : 'Key cleared.'); render();
       };
       const gc = document.getElementById(`${win.id}-gclear`);
       if (gc) gc.onclick = () => {
@@ -5000,7 +5053,7 @@
           else if (window.__skydiveSpeak) window.__skydiveSpeak(`Yes ${state.prefs.profileName || 'Kim'}, I'm listening!`);
         } else {
           openApp('skydive', cmd ? { voiceCmd: cmd } : null);
-          if (!cmd) notify('Skydive AI', `Yes ${state.prefs.profileName || 'Kim'}? I'm listening!`);
+          if (!cmd) notify('Crypt AI', `Yes ${state.prefs.profileName || 'Kim'}? I'm listening!`);
         }
       }
     };
@@ -5014,6 +5067,165 @@
       window.__kryptWakeOn = false;
     }
     return window.__kryptWakeOn;
+  }
+
+  /* 32. LO-FI RADIO (Offline Procedural Web Audio Chill Synth) */
+  function mountRadio(body, win) {
+    let ac = null, nodes = [], playing = false, stIdx = 0;
+    const stations = [
+      { name: 'Midnight Lo-Fi', desc: 'Warm low-pass chord pad', freqs: [130.81, 164.81, 196.00, 246.94], cutoff: 520 },
+      { name: 'Cyber Rain',     desc: 'Deep synth drone + rain hiss', freqs: [110.00, 146.83, 196.00, 220.00], cutoff: 420 },
+      { name: 'Synth Drift',    desc: 'Dreamy retro horizon pad', freqs: [146.83, 185.00, 220.00, 277.18], cutoff: 680 }
+    ];
+    const stop = () => {
+      nodes.forEach(n => { try { n.stop?.(); n.disconnect?.(); } catch {} });
+      nodes = []; playing = false;
+      try { ac?.close(); } catch {} ac = null;
+    };
+    const start = () => {
+      stop();
+      try {
+        ac = new (window.AudioContext || window.webkitAudioContext)();
+        const st = stations[stIdx];
+        const filter = ac.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = st.cutoff;
+        const gain = ac.createGain(); gain.gain.value = 0.08 * ((state.prefs.volume || 75) / 100);
+        filter.connect(gain); gain.connect(ac.destination);
+        st.freqs.forEach((f, i) => {
+          const osc = ac.createOscillator(); osc.type = i % 2 === 0 ? 'sine' : 'triangle'; osc.frequency.value = f;
+          osc.detune.value = (i - 1.5) * 4;
+          osc.connect(filter); osc.start(); nodes.push(osc);
+        });
+        if (stIdx === 1) {
+          const buf = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate);
+          const ch = buf.getChannelData(0); for (let i=0;i<ch.length;i++) ch[i] = (Math.random()*2-1)*0.22;
+          const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+          const rf = ac.createBiquadFilter(); rf.type = 'bandpass'; rf.frequency.value = 900;
+          src.connect(rf); rf.connect(gain); src.start(); nodes.push(src);
+        }
+        nodes.push(filter, gain); playing = true;
+      } catch {}
+    };
+    const render = () => {
+      body.innerHTML = `<div class="app-main" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card" style="text-align:center;padding:18px;">
+          <div style="font-size:18px;font-weight:700;color:var(--accent);">${stations[stIdx].name}</div>
+          <div style="font-size:12px;color:var(--text-muted);margin:4px 0 14px;">${stations[stIdx].desc}</div>
+          <button class="btn btn-primary" id="${win.id}-pl">${playing ? '⏸ Stop Stream' : '▶ Play Station'}</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;">
+          ${stations.map((s,i)=>`<button class="btn btn-sm ${i===stIdx?'btn-primary':''}" data-rs="${i}">${s.name}</button>`).join('')}
+        </div>
+        <div style="font-size:11px;color:var(--text-subtle);text-align:center;">100% offline procedural Web Audio — no internet stream needed.</div>
+      </div>`;
+      document.getElementById(`${win.id}-pl`).onclick = () => { if (playing) stop(); else start(); render(); };
+      body.querySelectorAll('[data-rs]').forEach(b => b.onclick = () => { stIdx = Number(b.dataset.rs); if (playing) start(); render(); });
+    };
+    win.cleanup = stop;
+    render();
+  }
+
+  /* 33. WEATHER (Open-Meteo Free API — No Key Needed) */
+  function mountWeather(body, win) {
+    let city = 'Davao City', lat = 7.1907, lon = 125.4553, data = null, err = '';
+    const load = async () => {
+      err = '';
+      try {
+        const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&timezone=auto`);
+        const j = await res.json();
+        data = j.current;
+      } catch (e) { err = 'Unable to fetch live weather right now.'; }
+      render();
+    };
+    const wmoLabel = c => c===0?'Clear sky':c<=3?'Partly cloudy':c<=48?'Foggy':c<=67?'Rainy':c<=77?'Snowy':c<=99?'Thunderstorm':'Cloudy';
+    const render = () => {
+      body.innerHTML = `<div class="app-main" style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;gap:6px;">
+          <input class="field" id="${win.id}-wc" value="${esc(city)}" placeholder="Search city..." />
+          <button class="btn btn-primary btn-sm" id="${win.id}-wg">Search</button>
+        </div>
+        <div class="card" style="text-align:center;padding:24px;">
+          <div style="font-size:13px;color:var(--text-muted);">${esc(city)}</div>
+          <div style="font-size:44px;font-weight:700;color:var(--accent);margin:6px 0;">${data ? `${Math.round(data.temperature_2m)}°C` : err ? '—' : '...'}</div>
+          <div style="font-size:13px;">${data ? wmoLabel(data.weather_code) : err || 'Loading live weather...'}</div>
+          ${data ? `<div style="display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:12px;color:var(--text-muted);"><span>Humidity: <strong>${data.relative_humidity_2m}%</strong></span><span>Wind: <strong>${data.wind_speed_10m} km/h</strong></span></div>` : ''}
+        </div>
+        <div style="font-size:10.5px;color:var(--text-subtle);text-align:center;">Live data via Open-Meteo (free, no API key).</div>
+      </div>`;
+      const go = async () => {
+        const q = document.getElementById(`${win.id}-wc`).value.trim(); if (!q) return;
+        try {
+          const gr = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1`);
+          const gj = await gr.json();
+          if (gj.results?.[0]) { city = gj.results[0].name; lat = gj.results[0].latitude; lon = gj.results[0].longitude; load(); }
+        } catch { err = 'City lookup failed.'; render(); }
+      };
+      document.getElementById(`${win.id}-wg`).onclick = go;
+      document.getElementById(`${win.id}-wc`).onkeydown = e => { if (e.key==='Enter') go(); };
+    };
+    render(); load();
+  }
+
+  /* 34. SCREENSHOT STUDIO */
+  function mountScreenshot(body, win) {
+    let imgUrl = '';
+    const render = () => {
+      body.innerHTML = `<div class="app-main" style="display:flex;flex-direction:column;gap:10px;align-items:center;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button class="btn btn-primary btn-sm" id="${win.id}-cap">Capture Screen / Tab</button>
+          ${imgUrl ? `<a class="btn btn-sm" href="${imgUrl}" download="crypted-screenshot.png" style="text-decoration:none;">Download PNG</a>` : ''}
+        </div>
+        ${imgUrl ? `<img src="${imgUrl}" style="max-width:100%;max-height:240px;border-radius:8px;border:1px solid var(--border);" />` : '<div class="card" style="width:100%;padding:48px 16px;text-align:center;color:var(--text-muted);font-size:12.5px;">Click Capture Screen / Tab to take a PNG snapshot.</div>'}
+      </div>`;
+      document.getElementById(`${win.id}-cap`).onclick = async () => {
+        try {
+          const stream = await navigator.mediaDevices.getDisplayMedia({ video: true });
+          const vid = document.createElement('video'); vid.srcObject = stream; await vid.play();
+          const c = document.createElement('canvas'); c.width = vid.videoWidth; c.height = vid.videoHeight;
+          c.getContext('2d').drawImage(vid, 0, 0);
+          stream.getTracks().forEach(t => t.stop());
+          imgUrl = c.toDataURL('image/png');
+          try { if (sfx && sfx.unlock) sfx.unlock(); } catch {}
+          notify('Screenshot Captured', 'Ready to download as PNG.');
+          render();
+        } catch { notify('Screenshot', 'Capture cancelled or denied.'); }
+      };
+    };
+    render();
+  }
+
+  /* 35. WEB APP PINNER (Install Any Website as an App Shortcut) */
+  function mountWebAppMaker(body, win) {
+    let saved = []; try { saved = JSON.parse(localStorage.getItem('cryp_webapps') || '[]'); } catch {}
+    const save = () => { try { localStorage.setItem('cryp_webapps', JSON.stringify(saved)); } catch {} };
+    const render = () => {
+      body.innerHTML = `<div class="app-main" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <strong style="font-size:12.5px;">Pin Any Website as a CRYPTED OS App</strong>
+          <input class="field" id="${win.id}-wn" placeholder="App name (e.g. YouTube, Discord, TikTok)" />
+          <input class="field" id="${win.id}-wu" placeholder="URL (e.g. https://www.youtube.com)" />
+          <button class="btn btn-primary btn-sm" id="${win.id}-wa" style="align-self:flex-start;">+ Add Web App</button>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;">
+          ${saved.map((w,i)=>`<div class="card" style="display:flex;flex-direction:column;gap:6px;text-align:center;">
+            <strong style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(w.name)}</strong>
+            <div style="display:flex;gap:4px;justify-content:center;">
+              <button class="btn btn-primary btn-sm" data-wo="${i}">Open</button>
+              <button class="btn btn-danger btn-sm" data-wd="${i}">×</button>
+            </div>
+          </div>`).join('') || '<div style="font-size:12px;color:var(--text-muted);">No pinned web apps yet.</div>'}
+        </div>
+      </div>`;
+      document.getElementById(`${win.id}-wa`).onclick = () => {
+        const name = document.getElementById(`${win.id}-wn`).value.trim();
+        let url = document.getElementById(`${win.id}-wu`).value.trim();
+        if (!name || !url) return;
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+        saved.push({ name, url }); save(); notify('Web App Pinned', `${name} added!`); render();
+      };
+      body.querySelectorAll('[data-wo]').forEach(b => b.onclick = () => openApp('browser', { url: saved[Number(b.dataset.wo)].url }));
+      body.querySelectorAll('[data-wd]').forEach(b => b.onclick = () => { saved.splice(Number(b.dataset.wd), 1); save(); render(); });
+    };
+    render();
   }
 
   function wireShell() {

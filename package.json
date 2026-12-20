@@ -1,7 +1,7 @@
 {
   "name": "crypted-os-desktop",
   "productName": "CRYPTED OS",
-  "version": "8.0.0",
+  "version": "11.0.0",
   "description": "CRYPTED OS 8.0 FINAL \u2014 Your Digital Space. Your Rules. (Windows Desktop Edition)",
   "main": "main.js",
   "scripts": {
@@ -15,13 +15,15 @@
       "target": [
         "nsis",
         "portable"
-      ]
+      ],
+      "icon": "build/icon.ico"
     },
     "files": [
       "index.html",
       "main.js",
       "preload.js",
-      "package.json"
+      "package.json",
+      "build/**/*"
     ]
   },
   "devDependencies": {

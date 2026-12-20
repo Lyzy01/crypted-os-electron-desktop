@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, session, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, session, shell, Tray, Menu, globalShortcut } = require('electron');
 const path = require('path');
 const os = require('os');
 const fs = require('fs');
@@ -35,6 +35,7 @@ function createWindow() {
     title: 'CRYPTED OS 9.0 — Native Desktop Edition',
     autoHideMenuBar: true,
     fullscreen: true,
+    icon: path.join(__dirname, 'build', 'icon.ico'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -117,7 +118,29 @@ ipcMain.handle('list-downloads', () => {
   } catch { return []; }
 });
 
-app.whenReady().then(createWindow);
+let tray = null;
+app.whenReady().then(() => {
+  createWindow();
+  try {
+    tray = new Tray(path.join(__dirname, 'build', 'icon.png'));
+    tray.setToolTip('CRYPTED OS 11.0');
+    tray.setContextMenu(Menu.buildFromTemplate([
+      { label: 'Show CRYPTED OS', click: () => { mainWin?.show(); mainWin?.focus(); } },
+      { label: 'Toggle Fullscreen', click: () => mainWin?.setFullScreen(!mainWin.isFullScreen()) },
+      { type: 'separator' },
+      { label: 'Quit', click: () => app.quit() }
+    ]));
+    tray.on('click', () => { mainWin?.show(); mainWin?.focus(); });
+  } catch {}
+  try {
+    globalShortcut.register('Alt+Space', () => {
+      if (!mainWin) return;
+      mainWin.show(); mainWin.focus();
+      mainWin.webContents.executeJavaScript("typeof openApp==='function' && openApp('skydive');").catch(()=>{});
+    });
+  } catch {}
+});
+app.on('will-quit', () => { try { globalShortcut.unregisterAll(); } catch {} });
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
