@@ -2782,13 +2782,62 @@ html[data-os="linux"] .win-body [data-tab]:hover {
     const deskApps = APP_REGISTRY.filter(a => a.desktop && state.prefs.installedApps.includes(a.id));
     const colH = state.prefs.iconSize === 'large' ? 114 : state.prefs.iconSize === 'small' ? 84 : 98;
     const colW = state.prefs.iconSize === 'large' ? 112 : state.prefs.iconSize === 'small' ? 82 : 96;
-    const maxRows = Math.max(2, Math.floor((window.innerHeight - 90) / colH));
-    deskApps.forEach((app, i) => {
-      if (force || !state.prefs.desktopPositions[app.id]) {
-        state.prefs.desktopPositions[app.id] = { x: 14 + Math.floor(i / maxRows) * colW, y: 16 + (i % maxRows) * colH };
-      }
+    const mode = (typeof getOsMode === 'function') ? getOsMode() : 'crypted';
+    const startX = 14;
+    const startY = 12;
+    const bottomReserve = mode === 'macos' ? 118 : mode === 'linux' ? 54 : 96;
+    const availH = Math.max(colH * 2, window.innerHeight - startY - bottomReserve);
+    const maxRows = Math.max(2, Math.floor(availH / colH));
+    const maxCols = Math.max(2, Math.floor((window.innerWidth - startX - 240) / colW));
+
+    const slotPos = (idx) => ({
+      x: startX + Math.floor(idx / maxRows) * colW,
+      y: startY + (idx % maxRows) * colH
     });
-    if (force) savePrefs();
+    const overlaps = (a, b) => Math.abs(a.x - b.x) < colW * 0.65 && Math.abs(a.y - b.y) < colH * 0.65;
+
+    let changed = false;
+    const placed = [];
+
+    if (force) {
+      deskApps.forEach((app, i) => {
+        state.prefs.desktopPositions[app.id] = slotPos(i);
+        placed.push(state.prefs.desktopPositions[app.id]);
+      });
+      changed = true;
+    } else {
+      // First pass: keep valid non-overlapping saved positions
+      const needsSlot = [];
+      deskApps.forEach(app => {
+        const cur = state.prefs.desktopPositions[app.id];
+        const inBounds = cur && Number.isFinite(cur.x) && Number.isFinite(cur.y) &&
+          cur.x >= startX - 4 && cur.x <= window.innerWidth - 70 &&
+          cur.y >= startY - 4 && cur.y <= window.innerHeight - bottomReserve;
+        if (inBounds && !placed.some(p => overlaps(p, cur))) {
+          placed.push(cur);
+        } else {
+          needsSlot.push(app);
+        }
+      });
+      // Second pass: place any missing, off-screen, or overlapping icons into the first FREE slot
+      let scan = 0;
+      const totalSlots = Math.max(deskApps.length + 12, maxRows * maxCols);
+      needsSlot.forEach(app => {
+        let candidate = null;
+        while (scan < totalSlots) {
+          const p = slotPos(scan++);
+          if (!placed.some(ex => overlaps(ex, p))) {
+            candidate = p;
+            break;
+          }
+        }
+        if (!candidate) candidate = slotPos(placed.length);
+        state.prefs.desktopPositions[app.id] = candidate;
+        placed.push(candidate);
+        changed = true;
+      });
+    }
+    if (changed) savePrefs();
   }
 
   function renderDesktopIcons() {
@@ -2819,10 +2868,19 @@ html[data-os="linux"] .win-body [data-tab]:hover {
         const up = () => { el.classList.remove('dragging'); window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); if (moved) savePrefs(); };
         window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
       });
-      el.addEventListener('dblclick', e => { e.stopPropagation(); openApp(id); });
+      let lastTapOpen = 0;
+      el.addEventListener('dblclick', e => {
+        e.stopPropagation();
+        if (Date.now() - lastTapOpen < 450) return;
+        lastTapOpen = Date.now();
+        openApp(id);
+      });
       el.addEventListener('click', e => {
         if (window.innerWidth <= 768 || window.matchMedia?.('(pointer: coarse)').matches) {
-          e.stopPropagation(); openApp(id);
+          e.stopPropagation();
+          if (Date.now() - lastTapOpen < 450) return;
+          lastTapOpen = Date.now();
+          openApp(id);
         }
       });
       el.addEventListener('contextmenu', e => {
@@ -6758,7 +6816,7 @@ html[data-os="linux"] .win-body [data-tab]:hover {
         if (d.state === 'completed') notify('Download Complete', `Saved ${d.filename} to your PC Downloads folder.`);
         else if (d.state === 'interrupted') notify('Download Failed', d.filename);
       });
-    } renderDesktopIcons(); renderWidgets(); renderNotifications(); updateClock();
+    } arrangeIconsGrid(false); renderDesktopIcons(); renderWidgets(); renderNotifications(); updateClock();
     setInterval(updateClock, 1000);
     runBootScreen(() => {
       if (!state.prefs.onboarded) showWelcome();
@@ -7666,8 +7724,9 @@ html[data-os="linux"] .win-body [data-tab]:hover {
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
   }
-  setTimeout(() => { showFirstBootOsPicker(false); }, 4200);
+  setTimeout(() => { if (state?.prefs?.osMode && state.prefs.osMode !== 'crypted') return; showFirstBootOsPicker(false); }, 4200);
 
+  window.addEventListener('resize', () => { clearTimeout(window.__icRs); window.__icRs = setTimeout(() => { if (typeof renderDesktopIcons === 'function') renderDesktopIcons(); }, 180); });
   initFX();
   initLiveWallpapers();
   boot();
