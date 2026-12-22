@@ -1,13 +1,19 @@
--- CRYPTED OS 15.0 — Complete Supabase Database & Row Level Security (RLS) Setup
+-- CRYPTED OS 16.0 — Complete Supabase Database & Row Level Security (RLS) Setup
 -- Run this once in: Supabase Dashboard -> SQL Editor -> New Query -> Run
 
--- 1. User Profiles
+-- 1. User Profiles (with bio & favorite OS for v16 Profile Cards)
 create table if not exists public.profiles (
   id uuid primary key references auth.users(id) on delete cascade,
   username text unique not null check (char_length(username) between 2 and 32),
+  bio text not null default '' check (char_length(bio) <= 240),
+  favorite_os text not null default 'crypted',
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+-- Safely add new columns if upgrading from v13–v15
+alter table public.profiles add column if not exists bio text not null default '';
+alter table public.profiles add column if not exists favorite_os text not null default 'crypted';
 
 -- 2. Synced OS State (one row per user, strict RLS)
 create table if not exists public.user_os_state (
@@ -29,7 +35,30 @@ create table if not exists public.chat_messages (
   created_at timestamptz not null default now()
 );
 
--- 4. Global Game Leaderboards
+-- 4. Private Direct Messages (v16.0)
+create table if not exists public.direct_messages (
+  id uuid primary key default gen_random_uuid(),
+  sender_id uuid not null references auth.users(id) on delete cascade,
+  sender_name text not null,
+  recipient_name text not null,
+  message text not null check (char_length(message) between 1 and 500),
+  created_at timestamptz not null default now()
+);
+
+-- 5. Community Shared Themes & Wallpapers (v16.0)
+create table if not exists public.community_themes (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  username text not null,
+  title text not null check (char_length(title) between 2 and 60),
+  c1 text not null,
+  c2 text not null,
+  c3 text not null,
+  angle integer not null default 135,
+  created_at timestamptz not null default now()
+);
+
+-- 6. Global Game Leaderboards
 create table if not exists public.game_scores (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -40,7 +69,7 @@ create table if not exists public.game_scores (
   created_at timestamptz not null default now()
 );
 
--- 5. In-OS Bug Reports & Feedback
+-- 7. In-OS Bug Reports & Feedback
 create table if not exists public.feedback_reports (
   id uuid primary key default gen_random_uuid(),
   user_id uuid references auth.users(id) on delete set null,
@@ -55,20 +84,18 @@ create table if not exists public.feedback_reports (
 alter table public.profiles enable row level security;
 alter table public.user_os_state enable row level security;
 alter table public.chat_messages enable row level security;
+alter table public.direct_messages enable row level security;
+alter table public.community_themes enable row level security;
 alter table public.game_scores enable row level security;
 alter table public.feedback_reports enable row level security;
 
--- Policies: profiles
+-- Policies
 drop policy if exists "Users manage own profile" on public.profiles;
 create policy "Users manage own profile" on public.profiles for all
   using (auth.uid() = id) with check (auth.uid() = id);
-
--- Policies: user_os_state
 drop policy if exists "Users manage own OS state" on public.user_os_state;
 create policy "Users manage own OS state" on public.user_os_state for all
   using (auth.uid() = user_id) with check (auth.uid() = user_id);
-
--- Policies: chat_messages
 drop policy if exists "Anyone can read chat messages" on public.chat_messages;
 create policy "Anyone can read chat messages" on public.chat_messages for select
   using (auth.role() = 'authenticated' or auth.role() = 'anon');
@@ -78,16 +105,24 @@ create policy "Signed-in users post as themselves" on public.chat_messages for i
 drop policy if exists "Users delete own chat messages" on public.chat_messages;
 create policy "Users delete own chat messages" on public.chat_messages for delete
   using (auth.uid() = user_id);
-
--- Policies: game_scores
+drop policy if exists "Users read own DMs" on public.direct_messages;
+create policy "Users read own DMs" on public.direct_messages for select
+  using (auth.uid() = sender_id);
+drop policy if exists "Users send own DMs" on public.direct_messages;
+create policy "Users send own DMs" on public.direct_messages for insert
+  with check (auth.uid() = sender_id);
+drop policy if exists "Anyone can read community themes" on public.community_themes;
+create policy "Anyone can read community themes" on public.community_themes for select
+  using (auth.role() = 'authenticated' or auth.role() = 'anon');
+drop policy if exists "Signed-in users publish own themes" on public.community_themes;
+create policy "Signed-in users publish own themes" on public.community_themes for insert
+  with check (auth.uid() = user_id);
 drop policy if exists "Anyone can read leaderboard" on public.game_scores;
 create policy "Anyone can read leaderboard" on public.game_scores for select
   using (auth.role() = 'authenticated' or auth.role() = 'anon');
 drop policy if exists "Signed-in users submit own scores" on public.game_scores;
 create policy "Signed-in users submit own scores" on public.game_scores for insert
   with check (auth.uid() = user_id);
-
--- Policies: feedback_reports (anyone can submit; only owner reads own rows in app; admin reads in Dashboard)
 drop policy if exists "Anyone can submit feedback" on public.feedback_reports;
 create policy "Anyone can submit feedback" on public.feedback_reports for insert
   with check (true);
