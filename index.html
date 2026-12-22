@@ -1688,78 +1688,190 @@ html[data-os="linux"] #toast-stack {
 .mb-online-dot.off { background: #ef4444; }
 
 
-/* ================= CRYPTED OS 16.2: PROFILES, AVATARS & GLOWING STAFF BANNERS ================= */
+/* ================= CRYPTED OS 16.4: SMOOTH MOVING GLOW BANNERS & CHAT BIG-POP ================= */
 @keyframes roleGlowOwner {
-  0%, 100% { box-shadow: 0 0 8px rgba(251,191,36,0.55), 0 0 18px rgba(56,189,248,0.32); }
-  50% { box-shadow: 0 0 14px rgba(251,191,36,0.92), 0 0 28px rgba(56,189,248,0.58); }
+  0%, 100% { box-shadow: 0 0 8px rgba(251,191,36,0.55), 0 0 18px rgba(56,189,248,0.28); }
+  50% { box-shadow: 0 0 15px rgba(253,224,71,0.88), 0 0 28px rgba(56,189,248,0.52); }
 }
 @keyframes roleGlowAdmin {
-  0%, 100% { box-shadow: 0 0 8px rgba(244,63,94,0.5), 0 0 16px rgba(168,85,247,0.3); }
-  50% { box-shadow: 0 0 14px rgba(244,63,94,0.88), 0 0 24px rgba(168,85,247,0.55); }
+  0%, 100% { box-shadow: 0 0 8px rgba(244,63,94,0.52), 0 0 16px rgba(168,85,247,0.28); }
+  50% { box-shadow: 0 0 15px rgba(244,63,94,0.86), 0 0 26px rgba(168,85,247,0.54); }
 }
 @keyframes roleGlowStaff {
-  0%, 100% { box-shadow: 0 0 8px rgba(16,185,129,0.45), 0 0 14px rgba(20,184,166,0.28); }
-  50% { box-shadow: 0 0 12px rgba(16,185,129,0.85), 0 0 20px rgba(20,184,166,0.52); }
+  0%, 100% { box-shadow: 0 0 8px rgba(16,185,129,0.48), 0 0 16px rgba(14,165,233,0.26); }
+  50% { box-shadow: 0 0 14px rgba(16,185,129,0.82), 0 0 24px rgba(14,165,233,0.48); }
+}
+@keyframes roleShimmerFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes roleShineSweep {
+  0% { transform: translate3d(-150%, 0, 0) skewX(-20deg); opacity: 0; }
+  15% { opacity: 0.65; }
+  42% { transform: translate3d(290%, 0, 0) skewX(-20deg); opacity: 0; }
+  100% { transform: translate3d(290%, 0, 0) skewX(-20deg); opacity: 0; }
+}
+@keyframes roleBorderTravel {
+  0% { background-position: 0% 0%, 0% 50%; }
+  50% { background-position: 0% 0%, 100% 50%; }
+  100% { background-position: 0% 0%, 0% 50%; }
 }
 .role-banner {
+  position: relative;
+  overflow: hidden;
   display: inline-flex; align-items: center; gap: 4px;
   font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em;
-  padding: 2px 8px; border-radius: 99px; text-transform: uppercase;
+  padding: 2.5px 9px; border-radius: 99px; text-transform: uppercase;
   white-space: nowrap;
+  background-size: 260% 260%;
+  isolation: isolate;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: background-position, box-shadow;
+}
+.role-banner::after {
+  content: '';
+  position: absolute;
+  top: -4px; bottom: -4px; left: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.62), transparent);
+  pointer-events: none;
+  animation: roleShineSweep 3.8s ease-in-out infinite;
+  z-index: 1;
 }
 .role-banner.owner {
-  background: linear-gradient(90deg, #f59e0b, #fde047, #38bdf8);
+  background: linear-gradient(110deg, #f59e0b, #fde047, #38bdf8, #fb923c, #fde047, #f59e0b);
+  background-size: 300% 300%;
   color: #0b1120;
-  animation: roleGlowOwner 2.2s ease-in-out infinite;
+  animation: roleShimmerFlow 4.2s ease-in-out infinite, roleGlowOwner 3.0s ease-in-out infinite;
 }
 .role-banner.admin {
-  background: linear-gradient(90deg, #f43f5e, #a855f7);
+  background: linear-gradient(110deg, #f43f5e, #ec4899, #a855f7, #fb7185, #c084fc, #f43f5e);
+  background-size: 300% 300%;
   color: #fff;
-  animation: roleGlowAdmin 2.4s ease-in-out infinite;
+  animation: roleShimmerFlow 4.5s ease-in-out infinite, roleGlowAdmin 3.2s ease-in-out infinite;
 }
 .role-banner.staff {
-  background: linear-gradient(90deg, #10b981, #0ea5e9);
+  background: linear-gradient(110deg, #10b981, #2dd4bf, #0ea5e9, #34d399, #38bdf8, #10b981);
+  background-size: 300% 300%;
   color: #fff;
-  animation: roleGlowStaff 2.6s ease-in-out infinite;
+  animation: roleShimmerFlow 4.8s ease-in-out infinite, roleGlowStaff 3.4s ease-in-out infinite;
+}
+/* Smooth moving glowing borders for Owner/Admin/Staff chat bubbles */
+.chat-bubble-owner, .chat-bubble-admin, .chat-bubble-staff {
+  position: relative;
+  border: 2px solid transparent !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  background-size: 100% 100%, 300% 300% !important;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 .chat-bubble-owner {
-  border: 1px solid rgba(251,191,36,0.65) !important;
-  box-shadow: 0 0 16px rgba(251,191,36,0.22) !important;
+  background-image:
+    linear-gradient(135deg, rgba(22,19,12,0.92), rgba(14,22,36,0.92)),
+    linear-gradient(115deg, #f59e0b, #fde047, #38bdf8, #fb923c, #fde047, #f59e0b) !important;
+  color: #fefce8 !important;
+  animation: roleBorderTravel 4.2s ease-in-out infinite, roleGlowOwner 3.0s ease-in-out infinite;
 }
 .chat-bubble-admin {
-  border: 1px solid rgba(244,63,94,0.6) !important;
-  box-shadow: 0 0 14px rgba(244,63,94,0.2) !important;
+  background-image:
+    linear-gradient(135deg, rgba(28,12,24,0.92), rgba(20,12,34,0.92)),
+    linear-gradient(115deg, #f43f5e, #ec4899, #a855f7, #fb7185, #c084fc, #f43f5e) !important;
+  color: #fdf2f8 !important;
+  animation: roleBorderTravel 4.5s ease-in-out infinite, roleGlowAdmin 3.2s ease-in-out infinite;
 }
 .chat-bubble-staff {
-  border: 1px solid rgba(16,185,129,0.55) !important;
-  box-shadow: 0 0 12px rgba(16,185,129,0.18) !important;
+  background-image:
+    linear-gradient(135deg, rgba(10,26,24,0.92), rgba(10,22,34,0.92)),
+    linear-gradient(115deg, #10b981, #2dd4bf, #0ea5e9, #34d399, #38bdf8, #10b981) !important;
+  color: #ecfdf5 !important;
+  animation: roleBorderTravel 4.8s ease-in-out infinite, roleGlowStaff 3.4s ease-in-out infinite;
+}
+/* Smooth moving glowing borders for Owner/Admin/Staff profile cards */
+.uprof-card-owner, .uprof-card-admin, .uprof-card-staff {
+  border: 2px solid transparent !important;
+  background-origin: border-box !important;
+  background-clip: padding-box, border-box !important;
+  background-size: 100% 100%, 300% 300% !important;
+  transform: translateZ(0);
 }
 .uprof-card-owner {
-  border: 1.5px solid rgba(251,191,36,0.8) !important;
-  animation: roleGlowOwner 2.4s ease-in-out infinite;
+  background-image:
+    linear-gradient(160deg, rgba(18,20,30,0.96), rgba(15,18,28,0.96)),
+    linear-gradient(120deg, #f59e0b, #fde047, #38bdf8, #fb923c, #fde047, #f59e0b) !important;
+  animation: roleBorderTravel 4.4s ease-in-out infinite, roleGlowOwner 3.2s ease-in-out infinite !important;
 }
 .uprof-card-admin {
-  border: 1.5px solid rgba(244,63,94,0.75) !important;
-  animation: roleGlowAdmin 2.5s ease-in-out infinite;
+  background-image:
+    linear-gradient(160deg, rgba(22,14,28,0.96), rgba(16,12,26,0.96)),
+    linear-gradient(120deg, #f43f5e, #ec4899, #a855f7, #fb7185, #c084fc, #f43f5e) !important;
+  animation: roleBorderTravel 4.6s ease-in-out infinite, roleGlowAdmin 3.3s ease-in-out infinite !important;
 }
 .uprof-card-staff {
-  border: 1.5px solid rgba(16,185,129,0.7) !important;
-  animation: roleGlowStaff 2.6s ease-in-out infinite;
+  background-image:
+    linear-gradient(160deg, rgba(12,24,26,0.96), rgba(12,18,28,0.96)),
+    linear-gradient(120deg, #10b981, #2dd4bf, #0ea5e9, #34d399, #38bdf8, #10b981) !important;
+  animation: roleBorderTravel 4.8s ease-in-out infinite, roleGlowStaff 3.5s ease-in-out infinite !important;
 }
+/* Big-to-Pop Chat Send / Reply Animations */
+@keyframes chatBigPopSend {
+  0% { opacity: 0; transform: translateY(14px) scale(0.32); }
+  42% { opacity: 1; transform: translateY(-4px) scale(1.18); }
+  66% { transform: translateY(1px) scale(0.93); }
+  84% { transform: translateY(-1px) scale(1.04); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes chatBigPopRecv {
+  0% { opacity: 0; transform: translateX(-10px) translateY(12px) scale(0.3); }
+  40% { opacity: 1; transform: translateX(3px) translateY(-4px) scale(1.22); }
+  64% { transform: translateX(-1px) translateY(1px) scale(0.92); }
+  82% { transform: translateX(0) translateY(-1px) scale(1.05); }
+  100% { opacity: 1; transform: translateX(0) translateY(0) scale(1); }
+}
+@keyframes chatPopRing {
+  0% { opacity: 0.9; transform: scale(0.88); }
+  100% { opacity: 0; transform: scale(1.36); }
+}
+.chat-pop-send {
+  transform-origin: bottom right;
+  animation: chatBigPopSend 0.56s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.chat-pop-recv {
+  transform-origin: bottom left;
+  animation: chatBigPopRecv 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+.chat-pop-ring { position: relative; }
+.chat-pop-ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 18px;
+  border: 2px solid var(--pop-ring-color, rgba(251,191,36,0.9));
+  pointer-events: none;
+  animation: chatPopRing 0.58s ease-out forwards;
+}
+.chat-pop-send.chat-bubble-owner { animation: chatBigPopSend 0.58s cubic-bezier(0.22, 1, 0.36, 1) both, roleBorderTravel 4.2s ease-in-out infinite, roleGlowOwner 3.0s ease-in-out infinite !important; }
+.chat-pop-send.chat-bubble-admin { animation: chatBigPopSend 0.58s cubic-bezier(0.22, 1, 0.36, 1) both, roleBorderTravel 4.5s ease-in-out infinite, roleGlowAdmin 3.2s ease-in-out infinite !important; }
+.chat-pop-send.chat-bubble-staff { animation: chatBigPopSend 0.58s cubic-bezier(0.22, 1, 0.36, 1) both, roleBorderTravel 4.8s ease-in-out infinite, roleGlowStaff 3.4s ease-in-out infinite !important; }
+.chat-pop-recv.chat-bubble-owner { animation: chatBigPopRecv 0.62s cubic-bezier(0.22, 1, 0.36, 1) both, roleBorderTravel 4.2s ease-in-out infinite, roleGlowOwner 3.0s ease-in-out infinite !important; }
+.chat-pop-recv.chat-bubble-admin { animation: chatBigPopRecv 0.62s cubic-bezier(0.22, 1, 0.36, 1) both, roleBorderTravel 4.5s ease-in-out infinite, roleGlowAdmin 3.2s ease-in-out infinite !important; }
+.chat-pop-recv.chat-bubble-staff { animation: chatBigPopRecv 0.62s cubic-bezier(0.22, 1, 0.36, 1) both, roleBorderTravel 4.8s ease-in-out infinite, roleGlowStaff 3.4s ease-in-out infinite !important; }
 .sb-av-img {
   width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
 }
 
 </style>
-<meta name="description" content="CRYPTED OS 15.0 — Multi-OS browser desktop (Crypted, macOS, Windows, Linux) with 44 apps, Crypt AI voice assistant, and Supabase Cloud Sync." />
+<meta name="description" content="CRYPTED OS 16.4 — Multi-OS browser desktop (Crypted, macOS, Windows, Linux) with 45 apps, Crypt AI voice assistant, and Supabase Cloud Sync." />
 <meta name="theme-color" content="#0a84ff" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://crypted-os.onrender.com/" />
-<meta property="og:title" content="CRYPTED OS 15.0 — Your Digital Space. Your Rules." />
-<meta property="og:description" content="Switch live between Crypted OS, macOS, Windows, and Linux in your browser. 44 apps, Crypt AI, Global Chat, Leaderboards & Cloud Sync." />
+<meta property="og:title" content="CRYPTED OS 16.4 — Your Digital Space. Your Rules." />
+<meta property="og:description" content="Switch live between Crypted OS, macOS, Windows, and Linux in your browser. 45 apps, Crypt AI, Global Chat, Leaderboards & Cloud Sync." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="CRYPTED OS 15.0" />
-<meta name="twitter:description" content="Browser & Desktop OS with 4 OS modes, 44 apps, Crypt AI, and Supabase Cloud Sync." />
+<meta name="twitter:title" content="CRYPTED OS 16.4" />
+<meta name="twitter:description" content="Browser & Desktop OS with 4 OS modes, 45 apps, Crypt AI, and Supabase Cloud Sync." />
 <link rel="manifest" href="./manifest.json" />
 </head>
 <body>
@@ -2749,7 +2861,7 @@ html[data-os="linux"] #toast-stack {
     sbSyncTimer = setTimeout(() => { sbPushState(false); }, 2800);
   }
 
-  /* ================= CRYPTED OS 16.2: PUBLIC PROFILES, AVATARS & ROLE BANNERS ================= */
+  /* ================= CRYPTED OS 16.4: PUBLIC PROFILES, AVATARS & ROLE BANNERS ================= */
   let sbProfileCache = {}; // username_lower -> { username, avatar_url, bio, role, favorite_os }
   let sbMyProfile = null;
 
@@ -2878,6 +2990,22 @@ html[data-os="linux"] #toast-stack {
     max() { tone(392, 0.09, 'sine', 0.32, 523.25); tone(523.25, 0.14, 'sine', 0.28, 659.25, 0.04); },
     notify() { tone(587.33, 0.14, 'sine', 0.48); tone(880, 0.26, 'sine', 0.42, null, 0.09); },
     unlock() { tone(523.25, 0.16, 'sine', 0.45); tone(659.25, 0.18, 'sine', 0.4, null, 0.07); tone(783.99, 0.32, 'sine', 0.35, null, 0.14); },
+    chatSend() {
+      // Bouncy upward bubble pop on outgoing message
+      tone(290, 0.085, 'sine', 0.52, 620);
+      tone(680, 0.055, 'triangle', 0.30, 980, 0.045);
+    },
+    chatReply() {
+      // Friendly double-pop chime on incoming reply
+      tone(420, 0.075, 'sine', 0.44, 660);
+      tone(660, 0.11, 'sine', 0.38, 880, 0.075);
+    },
+    chatRolePop() {
+      // Sparkling chord pop for Owner / Admin / Staff messages
+      tone(523.25, 0.12, 'sine', 0.46, 783.99);
+      tone(659.25, 0.15, 'triangle', 0.32, 987.77, 0.05);
+      tone(1046.5, 0.22, 'sine', 0.28, 1318.5, 0.10);
+    },
     error() { tone(190, 0.12, 'triangle', 0.45, 140); tone(165, 0.15, 'triangle', 0.4, 120, 0.11); },
     boot() { tone(220, 0.45, 'sine', 0.32, 330); tone(329.63, 0.55, 'sine', 0.28, 440, 0.12); tone(523.25, 0.7, 'triangle', 0.2, 659.25, 0.26); }
   };
@@ -7413,7 +7541,44 @@ html[data-os="linux"] #toast-stack {
     const myId = ses?.user?.id || null;
     const myName = ses?.user?.user_metadata?.username || state.prefs.profileName || 'Guest';
 
-    async function loadMsgs() {
+    let seenChatIds = new Set();
+    let chatFirstLoaded = false;
+    let newlyPopIds = new Set();
+    let suppressOwnPopSfx = false;
+    let lastChatSig = '';
+    let shellMounted = false;
+
+    function buildChatSig() {
+      return msgs.map(m => {
+        const p = sbProfileCache[(m.username || '').toLowerCase()] || null;
+        return `${m.id}:${p?.role || ''}:${p?.avatar_url ? p.avatar_url.length : 0}`;
+      }).join('|') + '||' + status;
+    }
+
+    function ensureShell() {
+      if (shellMounted) return;
+      shellMounted = true;
+      body.innerHTML = `<div style="display:flex;flex-direction:column;height:100%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);font-size:11.5px;">
+          <span id="${win.id}-chat-status" style="color:var(--text-muted);">${esc(status)}</span>
+          <button class="btn btn-sm" id="${win.id}-chat-ref">↻ Refresh</button>
+        </div>
+        <div id="${win.id}-chat-list" style="flex:1;overflow-y:auto;padding:12px;"></div>
+        <form id="${win.id}-chat-form" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border);">
+          <input class="field" id="${win.id}-chat-inp" placeholder="${ses?'Message the CRYPTED lounge...':'Sign in under Settings → Account to chat'}" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>`;
+      document.getElementById(`${win.id}-chat-ref`)?.addEventListener('click', () => loadMsgs(true));
+      document.getElementById(`${win.id}-chat-form`)?.addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById(`${win.id}-chat-inp`);
+        const v = inp.value; inp.value = '';
+        sendMsg(v);
+      });
+    }
+
+    async function loadMsgs(forceRender = false) {
       if (!sbGetConfig().configured) {
         status = 'Connect Supabase to chat live across Web & EXE.';
         render(); return;
@@ -7422,12 +7587,40 @@ html[data-os="linux"] #toast-stack {
         await sbFetchProfiles();
         const rows = await sbFetch('/rest/v1/chat_messages?select=id,user_id,username,os_mode,message,created_at&order=created_at.desc&limit=50', { method: 'GET' }, false);
         msgs = Array.isArray(rows) ? rows.reverse() : [];
+        newlyPopIds = new Set();
+        let gotIncoming = false;
+        let gotRoleMsg = false;
+        let gotOwnNew = false;
+        if (chatFirstLoaded) {
+          msgs.forEach(m => {
+            if (!seenChatIds.has(m.id)) {
+              newlyPopIds.add(m.id);
+              const mine = myId && m.user_id === myId;
+              const p = sbProfileCache[(m.username || '').toLowerCase()] || null;
+              const isRole = p?.role && ['owner','admin','staff'].includes(p.role);
+              if (isRole) gotRoleMsg = true;
+              if (mine) gotOwnNew = true;
+              else gotIncoming = true;
+            }
+          });
+          if (typeof sfx !== 'undefined') {
+            if (gotRoleMsg && gotIncoming && sfx.chatRolePop) sfx.chatRolePop();
+            else if (gotIncoming && sfx.chatReply) sfx.chatReply();
+            else if (gotOwnNew && !suppressOwnPopSfx && sfx.chatSend) sfx.chatSend();
+          }
+          suppressOwnPopSfx = false;
+        }
+        seenChatIds = new Set(msgs.map(m => m.id));
+        chatFirstLoaded = true;
         status = ses ? `Live as @${myName} (${msgs.length} msgs)` : `Read-only guest — Sign in to send (${msgs.length} msgs)`;
       } catch (e) {
         status = 'Run updated supabase-setup.sql to enable chat_messages table.';
       }
-      render();
+      const nextSig = buildChatSig();
+      if (!forceRender && nextSig === lastChatSig && newlyPopIds.size === 0) return;
+      render(newlyPopIds.size > 0 || forceRender);
     }
+
     async function sendMsg(text) {
       const clean = String(text || '').trim().slice(0, 500);
       if (!clean) return;
@@ -7447,13 +7640,23 @@ html[data-os="linux"] #toast-stack {
           headers: { 'Prefer': 'return=minimal' },
           body: JSON.stringify({ user_id: myId, username: myName, os_mode: getOsMode(), message: clean })
         }, true);
-        if (typeof sfx !== 'undefined' && sfx.click) sfx.click();
-        await loadMsgs();
+        if (typeof sfx !== 'undefined' && sfx.chatSend) sfx.chatSend();
+        suppressOwnPopSfx = true;
+        await loadMsgs(true);
       } catch (e) {
         notify('Chat Error', e.message || 'Could not send message.');
       }
     }
-    function render() {
+
+    function render(forceScrollBottom = false) {
+      ensureShell();
+      const statusEl = document.getElementById(`${win.id}-chat-status`);
+      if (statusEl) statusEl.textContent = status;
+      const listEl = document.getElementById(`${win.id}-chat-list`);
+      if (!listEl) return;
+      const wasNearBottom = !lastChatSig || (listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight) < 80;
+      const prevScrollTop = listEl.scrollTop;
+
       const listHtml = msgs.length
         ? msgs.map(m => {
             const mine = myId && m.user_id === myId;
@@ -7464,6 +7667,9 @@ html[data-os="linux"] #toast-stack {
             const rBadge = renderRoleBadge(roleKey, true);
             const avInner = prof?.avatar_url ? `<img src="${esc(prof.avatar_url)}" class="sb-av-img" alt="" />` : esc((m.username||'U').slice(0,1).toUpperCase());
             const bCls = roleKey ? `chat-bubble-${roleKey}` : '';
+            const isPop = newlyPopIds.has(m.id);
+            const popCls = isPop ? `${mine ? 'chat-pop-send' : 'chat-pop-recv'} ${roleKey ? 'chat-pop-ring' : ''}` : '';
+            const ringColor = roleKey === 'owner' ? 'rgba(251,191,36,0.95)' : (roleKey === 'admin' ? 'rgba(244,63,94,0.95)' : (roleKey === 'staff' ? 'rgba(16,185,129,0.95)' : 'rgba(56,189,248,0.85)'));
             return `<div style="display:flex;flex-direction:column;align-items:${mine?'flex-end':'flex-start'};margin-bottom:10px;">
               <div style="font-size:10px;color:var(--text-muted);margin:0 4px 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                 <span style="width:18px;height:18px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:9px;font-weight:700;flex-shrink:0;">${avInner}</span>
@@ -7472,42 +7678,30 @@ html[data-os="linux"] #toast-stack {
                 <span>· ${esc(osTag)} · ${esc(t)}</span>
                 ${mine?`<button data-cdel="${m.id}" title="Delete" style="border:none;background:none;color:#f87171;cursor:pointer;font-size:11px;padding:0;">×</button>`:''}
               </div>
-              <div class="${bCls}" style="max-width:78%;padding:8px 12px;border-radius:14px;font-size:12.5px;line-height:1.4;${mine?'background:var(--accent);color:#fff;border-bottom-right-radius:4px;':'background:rgba(255,255,255,0.09);border:1px solid var(--border);border-bottom-left-radius:4px;'}">${esc(m.message)}</div>
+              <div class="${bCls} ${popCls}" style="--pop-ring-color:${ringColor};max-width:78%;padding:8px 12px;border-radius:14px;font-size:12.5px;line-height:1.4;${mine?'background:var(--accent);color:#fff;border-bottom-right-radius:4px;':'background:rgba(255,255,255,0.09);border:1px solid var(--border);border-bottom-left-radius:4px;'}">${esc(m.message)}</div>
             </div>`;
           }).join('')
         : `<div style="text-align:center;color:var(--text-muted);font-size:12px;padding:36px 16px;">${esc(status)}</div>`;
 
-      body.innerHTML = `<div style="display:flex;flex-direction:column;height:100%;">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);font-size:11.5px;">
-          <span style="color:var(--text-muted);">${esc(status)}</span>
-          <button class="btn btn-sm" id="${win.id}-chat-ref">↻ Refresh</button>
-        </div>
-        <div id="${win.id}-chat-list" style="flex:1;overflow-y:auto;padding:12px;">${listHtml}</div>
-        <form id="${win.id}-chat-form" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border);">
-          <input class="field" id="${win.id}-chat-inp" placeholder="${ses?'Message the CRYPTED lounge...':'Sign in under Settings → Account to chat'}" autocomplete="off" />
-          <button class="btn btn-primary" type="submit">Send</button>
-        </form>
-      </div>`;
-      const listEl = document.getElementById(`${win.id}-chat-list`);
-      if (listEl) listEl.scrollTop = listEl.scrollHeight;
-      document.getElementById(`${win.id}-chat-ref`)?.addEventListener('click', loadMsgs);
-      body.querySelectorAll('[data-uprof]').forEach(b => b.onclick = () => showUserProfileCard(b.dataset.uprof, b.dataset.uos));
-      body.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => {
+      listEl.innerHTML = listHtml;
+      lastChatSig = buildChatSig();
+      if (forceScrollBottom || wasNearBottom) listEl.scrollTop = listEl.scrollHeight;
+      else listEl.scrollTop = prevScrollTop;
+
+      if (newlyPopIds.size) {
+        setTimeout(() => { newlyPopIds.clear(); }, 750);
+      }
+      listEl.querySelectorAll('[data-uprof]').forEach(b => b.onclick = () => showUserProfileCard(b.dataset.uprof, b.dataset.uos));
+      listEl.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => {
         try {
           await sbFetch(`/rest/v1/chat_messages?id=eq.${encodeURIComponent(b.dataset.cdel)}`, { method: 'DELETE' }, true);
-          await loadMsgs();
+          await loadMsgs(true);
         } catch (err) { notify('Delete Failed', err.message); }
       });
-      document.getElementById(`${win.id}-chat-form`)?.addEventListener('submit', e => {
-        e.preventDefault();
-        const inp = document.getElementById(`${win.id}-chat-inp`);
-        const v = inp.value; inp.value = '';
-        sendMsg(v);
-      });
     }
-    render();
-    loadMsgs();
-    timer = setInterval(() => { if (document.body.contains(body)) loadMsgs(); }, 6000);
+    render(true);
+    loadMsgs(true);
+    timer = setInterval(() => { if (document.body.contains(body)) loadMsgs(false); }, 6000);
     win.cleanup = () => clearInterval(timer);
   }
 
