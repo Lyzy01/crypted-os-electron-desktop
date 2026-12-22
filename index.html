@@ -1687,6 +1687,69 @@ html[data-os="linux"] #toast-stack {
 .mb-online-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; margin-right: 4px; background: #22c55e; }
 .mb-online-dot.off { background: #ef4444; }
 
+
+/* ================= CRYPTED OS 16.2: PROFILES, AVATARS & GLOWING STAFF BANNERS ================= */
+@keyframes roleGlowOwner {
+  0%, 100% { box-shadow: 0 0 8px rgba(251,191,36,0.55), 0 0 18px rgba(56,189,248,0.32); }
+  50% { box-shadow: 0 0 14px rgba(251,191,36,0.92), 0 0 28px rgba(56,189,248,0.58); }
+}
+@keyframes roleGlowAdmin {
+  0%, 100% { box-shadow: 0 0 8px rgba(244,63,94,0.5), 0 0 16px rgba(168,85,247,0.3); }
+  50% { box-shadow: 0 0 14px rgba(244,63,94,0.88), 0 0 24px rgba(168,85,247,0.55); }
+}
+@keyframes roleGlowStaff {
+  0%, 100% { box-shadow: 0 0 8px rgba(16,185,129,0.45), 0 0 14px rgba(20,184,166,0.28); }
+  50% { box-shadow: 0 0 12px rgba(16,185,129,0.85), 0 0 20px rgba(20,184,166,0.52); }
+}
+.role-banner {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 2px 8px; border-radius: 99px; text-transform: uppercase;
+  white-space: nowrap;
+}
+.role-banner.owner {
+  background: linear-gradient(90deg, #f59e0b, #fde047, #38bdf8);
+  color: #0b1120;
+  animation: roleGlowOwner 2.2s ease-in-out infinite;
+}
+.role-banner.admin {
+  background: linear-gradient(90deg, #f43f5e, #a855f7);
+  color: #fff;
+  animation: roleGlowAdmin 2.4s ease-in-out infinite;
+}
+.role-banner.staff {
+  background: linear-gradient(90deg, #10b981, #0ea5e9);
+  color: #fff;
+  animation: roleGlowStaff 2.6s ease-in-out infinite;
+}
+.chat-bubble-owner {
+  border: 1px solid rgba(251,191,36,0.65) !important;
+  box-shadow: 0 0 16px rgba(251,191,36,0.22) !important;
+}
+.chat-bubble-admin {
+  border: 1px solid rgba(244,63,94,0.6) !important;
+  box-shadow: 0 0 14px rgba(244,63,94,0.2) !important;
+}
+.chat-bubble-staff {
+  border: 1px solid rgba(16,185,129,0.55) !important;
+  box-shadow: 0 0 12px rgba(16,185,129,0.18) !important;
+}
+.uprof-card-owner {
+  border: 1.5px solid rgba(251,191,36,0.8) !important;
+  animation: roleGlowOwner 2.4s ease-in-out infinite;
+}
+.uprof-card-admin {
+  border: 1.5px solid rgba(244,63,94,0.75) !important;
+  animation: roleGlowAdmin 2.5s ease-in-out infinite;
+}
+.uprof-card-staff {
+  border: 1.5px solid rgba(16,185,129,0.7) !important;
+  animation: roleGlowStaff 2.6s ease-in-out infinite;
+}
+.sb-av-img {
+  width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+}
+
 </style>
 <meta name="description" content="CRYPTED OS 15.0 — Multi-OS browser desktop (Crypted, macOS, Windows, Linux) with 44 apps, Crypt AI voice assistant, and Supabase Cloud Sync." />
 <meta name="theme-color" content="#0a84ff" />
@@ -2685,6 +2748,74 @@ html[data-os="linux"] #toast-stack {
     clearTimeout(sbSyncTimer);
     sbSyncTimer = setTimeout(() => { sbPushState(false); }, 2800);
   }
+
+  /* ================= CRYPTED OS 16.2: PUBLIC PROFILES, AVATARS & ROLE BANNERS ================= */
+  let sbProfileCache = {}; // username_lower -> { username, avatar_url, bio, role, favorite_os }
+  let sbMyProfile = null;
+
+  function getRoleMeta(role) {
+    const r = String(role || 'member').toLowerCase();
+    if (r === 'owner') return { key: 'owner', label: '👑 Crypted OS Owner', short: '👑 OWNER' };
+    if (r === 'admin') return { key: 'admin', label: '🛡 Crypted OS Admin', short: '🛡 ADMIN' };
+    if (r === 'staff') return { key: 'staff', label: '✦ Crypted OS Staff', short: '✦ STAFF' };
+    return { key: 'member', label: '', short: '' };
+  }
+  function renderRoleBadge(role, compact = false) {
+    const m = getRoleMeta(role);
+    if (!m.label) return '';
+    return `<span class="role-banner ${m.key}">${compact ? m.short : m.label}</span>`;
+  }
+  async function sbFetchProfiles() {
+    if (!sbGetConfig().configured) return;
+    try {
+      const rows = await sbFetch('/rest/v1/profiles?select=id,username,avatar_url,bio,role,favorite_os&limit=200', { method: 'GET' }, false);
+      if (Array.isArray(rows)) {
+        const myId = sbGetSession()?.user?.id;
+        rows.forEach(p => {
+          if (p.username) sbProfileCache[p.username.toLowerCase()] = p;
+          if (myId && p.id === myId) sbMyProfile = p;
+        });
+      }
+    } catch {}
+  }
+  async function sbSaveMyProfile(patch) {
+    const ses = sbGetSession();
+    if (!ses?.user?.id) throw new Error('Sign in to customize your profile.');
+    const body = {};
+    if (typeof patch.avatar_url === 'string') body.avatar_url = patch.avatar_url;
+    if (typeof patch.bio === 'string') body.bio = patch.bio.slice(0, 200);
+    if (typeof patch.favorite_os === 'string') body.favorite_os = patch.favorite_os;
+    body.updated_at = new Date().toISOString();
+    await sbFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(ses.user.id)}`, {
+      method: 'PATCH',
+      headers: { 'Prefer': 'return=minimal' },
+      body: JSON.stringify(body)
+    }, true);
+    await sbFetchProfiles();
+  }
+  function compressAvatarFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read image.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Invalid image file.'));
+        img.onload = () => {
+          const cv = document.createElement('canvas');
+          cv.width = 160; cv.height = 160;
+          const ctx = cv.getContext('2d');
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, 160, 160);
+          resolve(cv.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+  setTimeout(() => { sbFetchProfiles(); }, 900);
+
   const uid = (p='id') => `${p}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}`;
   const esc = (s='') => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
   const fmtBytes = (b) => !b ? '—' : b < 1024 ? `${b} B` : b < 1048576 ? `${(b/1024).toFixed(1)} KB` : `${(b/1048576).toFixed(2)} MB`;
@@ -3717,18 +3848,35 @@ html[data-os="linux"] #toast-stack {
           <div style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">Save your OS Mode, settings, notes, calendar & files to Supabase — syncs across Web & Windows <code>.exe</code>.</div>`;
         if (ses?.user) {
           const uname = ses.user.user_metadata?.username || state.prefs.profileName || 'User';
+          const mp = sbMyProfile || sbProfileCache[uname.toLowerCase()] || {};
+          const avHtml = mp.avatar_url ? `<img src="${esc(mp.avatar_url)}" class="sb-av-img" alt="" />` : esc(uname.slice(0,1).toUpperCase());
           html += `<div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
             <div style="display:flex;align-items:center;gap:12px;">
-              <div style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;background:var(--accent);color:#fff;">${esc(uname.slice(0,1).toUpperCase())}</div>
+              <div style="width:54px;height:54px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px;background:var(--accent);color:#fff;border:2px solid rgba(255,255,255,0.2);">${avHtml}</div>
               <div>
-                <div style="font-size:14px;font-weight:700;">@${esc(uname)}</div>
-                <div style="font-size:11.5px;color:var(--text-muted);">${esc(ses.user.email || '')} · <span style="color:#22c55e;">Verified Sync Ready</span></div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-size:15px;font-weight:700;">@${esc(uname)}</span>
+                  ${renderRoleBadge(mp.role, false)}
+                </div>
+                <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${esc(ses.user.email || '')} · <span style="color:#22c55e;">Verified Sync Ready</span></div>
               </div>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button class="btn btn-primary btn-sm" id="${win.id}-sb-push">↑ Sync Now</button>
               <button class="btn btn-sm" id="${win.id}-sb-pull">↓ Pull Cloud</button>
               <button class="btn btn-sm" id="${win.id}-sb-out">Sign Out</button>
+            </div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;">
+            <strong style="font-size:12.5px;">Public Profile (Avatar &amp; Bio)</strong>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <label class="btn btn-sm" style="cursor:pointer;">Upload Profile Picture<input type="file" id="${win.id}-sb-avup" accept="image/*" style="display:none;" /></label>
+              <button class="btn btn-sm" id="${win.id}-sb-avclr">Remove Photo</button>
+              <button class="btn btn-sm" id="${win.id}-sb-previewprof">Preview Card</button>
+            </div>
+            <textarea class="field" id="${win.id}-sb-bio" rows="2" maxlength="180" placeholder="Write a short bio shown on your profile card...">${esc(mp.bio || '')}</textarea>
+            <div style="display:flex;justify-content:flex-end;">
+              <button class="btn btn-primary btn-sm" id="${win.id}-sb-saveprof">Save Profile</button>
             </div>
           </div>
           <div class="card" style="font-size:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -3984,6 +4132,33 @@ html[data-os="linux"] #toast-stack {
       bindSb('sb-push', async () => { await sbPushState(true); render(); });
       bindSb('sb-pull', async () => { await sbPullState(true); render(); });
       bindSb('sb-out', async () => { await sbSignOut(); render(); });
+      bindSb('sb-previewprof', () => {
+        const s = sbGetSession();
+        const un = s?.user?.user_metadata?.username || state.prefs.profileName || 'User';
+        showUserProfileCard(un, getOsMode().toUpperCase());
+      });
+      const avInp = document.getElementById(`${win.id}-sb-avup`);
+      if (avInp) avInp.onchange = async (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        try {
+          const dataUrl = await compressAvatarFile(f);
+          await sbSaveMyProfile({ avatar_url: dataUrl });
+          notify('Profile Photo Updated', 'Your new avatar is saved to the cloud!');
+          render();
+        } catch (err) { notify('Upload Error', err.message); }
+      };
+      bindSb('sb-avclr', async () => {
+        try { await sbSaveMyProfile({ avatar_url: '' }); notify('Photo Removed', 'Back to default initial avatar.'); render(); }
+        catch (err) { notify('Error', err.message); }
+      });
+      bindSb('sb-saveprof', async () => {
+        try {
+          const bio = document.getElementById(`${win.id}-sb-bio`)?.value || '';
+          await sbSaveMyProfile({ bio, favorite_os: getOsMode() });
+          notify('Profile Saved', 'Your bio & favorite OS are now live!');
+          render();
+        } catch (err) { notify('Save Error', err.message); }
+      });
       body.querySelectorAll('[data-pick-os]').forEach(b => b.onclick = () => {
         const target = b.dataset.pickOs;
         applyOsMode(target, { applyDefaultWp: p.osSwitchWp !== false, applyAccent: true, replayBoot: p.osSwitchBoot !== false });
@@ -7244,6 +7419,7 @@ html[data-os="linux"] #toast-stack {
         render(); return;
       }
       try {
+        await sbFetchProfiles();
         const rows = await sbFetch('/rest/v1/chat_messages?select=id,user_id,username,os_mode,message,created_at&order=created_at.desc&limit=50', { method: 'GET' }, false);
         msgs = Array.isArray(rows) ? rows.reverse() : [];
         status = ses ? `Live as @${myName} (${msgs.length} msgs)` : `Read-only guest — Sign in to send (${msgs.length} msgs)`;
@@ -7283,9 +7459,20 @@ html[data-os="linux"] #toast-stack {
             const mine = myId && m.user_id === myId;
             const t = m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '';
             const osTag = m.os_mode ? m.os_mode.toUpperCase() : 'OS';
-            return `<div style="display:flex;flex-direction:column;align-items:${mine?'flex-end':'flex-start'};margin-bottom:8px;">
-              <div style="font-size:10px;color:var(--text-muted);margin:0 4px 3px;display:flex;align-items:center;gap:6px;"><span><button data-uprof="${esc(m.username)}" data-uos="${esc(osTag)}" style="border:none;background:none;color:var(--accent);cursor:pointer;font:inherit;font-weight:700;padding:0;">@${esc(m.username)}</button> · ${esc(osTag)} · ${esc(t)}</span>${mine?`<button data-cdel="${m.id}" title="Delete" style="border:none;background:none;color:#f87171;cursor:pointer;font-size:11px;padding:0;">×</button>`:''}</div>
-              <div style="max-width:78%;padding:8px 12px;border-radius:14px;font-size:12.5px;line-height:1.4;${mine?'background:var(--accent);color:#fff;border-bottom-right-radius:4px;':'background:rgba(255,255,255,0.09);border:1px solid var(--border);border-bottom-left-radius:4px;'}">${esc(m.message)}</div>
+            const prof = sbProfileCache[(m.username || '').toLowerCase()] || null;
+            const roleKey = prof?.role && ['owner','admin','staff'].includes(prof.role) ? prof.role : '';
+            const rBadge = renderRoleBadge(roleKey, true);
+            const avInner = prof?.avatar_url ? `<img src="${esc(prof.avatar_url)}" class="sb-av-img" alt="" />` : esc((m.username||'U').slice(0,1).toUpperCase());
+            const bCls = roleKey ? `chat-bubble-${roleKey}` : '';
+            return `<div style="display:flex;flex-direction:column;align-items:${mine?'flex-end':'flex-start'};margin-bottom:10px;">
+              <div style="font-size:10px;color:var(--text-muted);margin:0 4px 4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="width:18px;height:18px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;font-size:9px;font-weight:700;flex-shrink:0;">${avInner}</span>
+                <button data-uprof="${esc(m.username)}" data-uos="${esc(osTag)}" style="border:none;background:none;color:var(--accent);cursor:pointer;font:inherit;font-weight:700;padding:0;">@${esc(m.username)}</button>
+                ${rBadge}
+                <span>· ${esc(osTag)} · ${esc(t)}</span>
+                ${mine?`<button data-cdel="${m.id}" title="Delete" style="border:none;background:none;color:#f87171;cursor:pointer;font-size:11px;padding:0;">×</button>`:''}
+              </div>
+              <div class="${bCls}" style="max-width:78%;padding:8px 12px;border-radius:14px;font-size:12.5px;line-height:1.4;${mine?'background:var(--accent);color:#fff;border-bottom-right-radius:4px;':'background:rgba(255,255,255,0.09);border:1px solid var(--border);border-bottom-left-radius:4px;'}">${esc(m.message)}</div>
             </div>`;
           }).join('')
         : `<div style="text-align:center;color:var(--text-muted);font-size:12px;padding:36px 16px;">${esc(status)}</div>`;
@@ -7962,16 +8149,34 @@ html[data-os="linux"] #toast-stack {
   });
 
   /* USER PROFILE MINI CARD */
-  function showUserProfileCard(username, osTag = 'CRYPTED') {
+  async function showUserProfileCard(username, osTag = 'CRYPTED') {
     const ov = document.getElementById('uprof-overlay');
     if (!ov) return;
     const uname = String(username || 'User').replace(/^@/, '');
-    document.getElementById('uprof-av').textContent = uname.slice(0,1).toUpperCase();
-    document.getElementById('uprof-name').textContent = '@' + uname;
-    document.getElementById('uprof-os').textContent = String(osTag || 'CRYPTED').toUpperCase();
-    document.getElementById('uprof-meta').textContent = `CRYPTED OS Community Member · Active on ${osTag} mode`;
+    const paint = () => {
+      const prof = sbProfileCache[uname.toLowerCase()] || null;
+      const roleKey = prof?.role && ['owner','admin','staff'].includes(prof.role) ? prof.role : '';
+      const card = document.getElementById('uprof-card');
+      card.className = `os-modal-card ${roleKey ? 'uprof-card-' + roleKey : ''}`;
+      const avEl = document.getElementById('uprof-av');
+      avEl.innerHTML = prof?.avatar_url ? `<img src="${esc(prof.avatar_url)}" class="sb-av-img" alt="${esc(uname)}" />` : esc(uname.slice(0,1).toUpperCase());
+      document.getElementById('uprof-name').textContent = '@' + uname;
+      document.getElementById('uprof-role-wrap').innerHTML = renderRoleBadge(roleKey, false);
+      document.getElementById('uprof-os').textContent = String(prof?.favorite_os || osTag || 'CRYPTED').toUpperCase();
+      document.getElementById('uprof-bio').textContent = prof?.bio || '';
+      document.getElementById('uprof-meta').textContent = roleKey === 'owner'
+        ? 'Official Creator & Owner of CRYPTED OS'
+        : roleKey === 'admin'
+          ? 'Official CRYPTED OS Administrator'
+          : roleKey === 'staff'
+            ? 'Verified CRYPTED OS Staff Member'
+            : `CRYPTED OS Community Member · Active on ${osTag} mode`;
+    };
+    paint();
     document.getElementById('uprof-close').onclick = () => ov.classList.remove('open');
     ov.classList.add('open');
+    await sbFetchProfiles();
+    paint();
   }
 
   /* VIRTUAL PET COMPANION (Krypt-Bit) */
@@ -8197,11 +8402,13 @@ html[data-os="linux"] #toast-stack {
   <div id="mc-grid" class="mc-grid"></div>
 </div>
 <div id="uprof-overlay" aria-label="User Profile Card">
-  <div class="os-modal-card" style="width:min(340px,90vw);text-align:center;">
-    <div id="uprof-av" style="width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;background:var(--accent);color:#fff;">U</div>
-    <div id="uprof-name" style="font-size:17px;font-weight:700;">@user</div>
-    <div style="margin:6px 0 12px;"><span id="uprof-os" class="badge">CRYPTED</span></div>
-    <div id="uprof-meta" style="font-size:12px;color:var(--text-muted);margin-bottom:14px;">CRYPTED OS Community Member</div>
+  <div id="uprof-card" class="os-modal-card" style="width:min(350px,90vw);text-align:center;">
+    <div id="uprof-av" style="width:74px;height:74px;border-radius:50%;margin:0 auto 10px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;background:var(--accent);color:#fff;border:2px solid rgba(255,255,255,0.22);">U</div>
+    <div id="uprof-name" style="font-size:18px;font-weight:800;">@user</div>
+    <div id="uprof-role-wrap" style="margin:6px 0 4px;"></div>
+    <div style="margin:4px 0 10px;"><span id="uprof-os" class="badge">CRYPTED</span></div>
+    <div id="uprof-bio" style="font-size:12.5px;color:var(--text);line-height:1.45;margin-bottom:10px;padding:0 8px;"></div>
+    <div id="uprof-meta" style="font-size:11px;color:var(--text-muted);margin-bottom:14px;">CRYPTED OS Community Member</div>
     <button class="btn btn-primary btn-sm" id="uprof-close">Close</button>
   </div>
 </div>

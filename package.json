@@ -1,7 +1,7 @@
 {
   "name": "crypted-os-desktop",
   "productName": "CRYPTED OS",
-  "version": "16.1.0",
+  "version": "16.2.0",
   "description": "CRYPTED OS 8.0 FINAL \u2014 Your Digital Space. Your Rules. (Windows Desktop Edition)",
   "main": "main.js",
   "scripts": {
