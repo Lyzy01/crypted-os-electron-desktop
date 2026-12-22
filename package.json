@@ -1,7 +1,7 @@
 {
   "name": "crypted-os-desktop",
   "productName": "CRYPTED OS",
-  "version": "13.0.0",
+  "version": "15.0.0",
   "description": "CRYPTED OS 8.0 FINAL \u2014 Your Digital Space. Your Rules. (Windows Desktop Edition)",
   "main": "main.js",
   "scripts": {
@@ -24,6 +24,13 @@
       "preload.js",
       "package.json",
       "build/**/*"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "Lyzy01",
+        "repo": "crypted-os-electron-desktop"
+      }
     ]
   },
   "devDependencies": {

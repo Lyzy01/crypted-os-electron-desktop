@@ -1480,7 +1480,118 @@ html[data-os="linux"] #notif-panel {
   background: rgba(26, 18, 30, 0.92) !important;
 }
 
+
+/* ================= CRYPTED OS 14.0: SAFARI / EDGE / FIREFOX CHROME & SMOOTH ANIMATIONS ================= */
+/* Smoother GPU-accelerated spring animations across ALL 4 OS modes */
+.os-window {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, box-shadow 0.22s ease !important;
+  will-change: transform, opacity;
+}
+.os-window.opening {
+  animation: osWinPop 0.28s cubic-bezier(0.2, 0.95, 0.25, 1.04) forwards !important;
+}
+@keyframes osWinPop {
+  0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+html[data-os="macos"] .os-window.opening {
+  animation: macWinPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+}
+@keyframes macWinPop {
+  0% { opacity: 0; transform: scale(0.86) translateY(24px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+html[data-os="windows"] .os-window.opening {
+  animation: win11Pop 0.22s cubic-bezier(0.1, 0.9, 0.2, 1) forwards !important;
+}
+@keyframes win11Pop {
+  0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+html[data-os="linux"] .os-window.opening {
+  animation: gnomePop 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) forwards !important;
+}
+@keyframes gnomePop {
+  0% { opacity: 0; transform: scale(0.94); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.os-panel {
+  transition: opacity 0.22s cubic-bezier(0.2, 0.9, 0.2, 1), transform 0.24s cubic-bezier(0.2, 0.9, 0.2, 1) !important;
+}
+.desk-icon {
+  transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2), background 0.15s ease !important;
+}
+.desk-icon:hover { transform: translateY(-3px) scale(1.03); }
+.desk-icon:active { transform: scale(0.95); }
+
+/* Safari-style centered pill address bar & frosted tabs in macOS mode */
+html[data-os="macos"] .win-body input[placeholder*="Search Wikipedia"],
+html[data-os="macos"] .win-body input[placeholder*="URL"] {
+  border-radius: 99px !important;
+  text-align: center !important;
+  background: rgba(255,255,255,0.12) !important;
+  border: 0.5px solid rgba(255,255,255,0.16) !important;
+}
+html[data-os="macos"] .win-body input[placeholder*="Search Wikipedia"]:focus,
+html[data-os="macos"] .win-body input[placeholder*="URL"]:focus {
+  text-align: left !important;
+  background: rgba(255,255,255,0.16) !important;
+}
+html[data-os="macos"] .win-body [data-tab] {
+  border-radius: 8px !important;
+  margin-bottom: 2px !important;
+}
+/* Firefox orange top accent on active tab in Linux mode */
+html[data-os="linux"] .win-body [data-tab] {
+  border-radius: 8px 8px 0 0 !important;
+  border-top: 2px solid transparent;
+}
+html[data-os="linux"] .win-body [data-tab]:hover {
+  border-top-color: #e95420;
+}
+
+
+/* ================= CRYPTED OS 15.0: PICKER, CLIPBOARD & MOBILE POLISH ================= */
+#os-picker-overlay {
+  position: fixed; inset: 0; z-index: 9800; display: none;
+  align-items: center; justify-content: center; padding: 20px;
+  background: rgba(5, 8, 16, 0.82); backdrop-filter: blur(22px);
+}
+#os-picker-overlay.open { display: flex; animation: osWinPop 0.25s ease; }
+.os-picker-modal {
+  width: min(760px, 96vw); max-height: 92vh; overflow-y: auto;
+  border-radius: 22px; padding: 24px;
+  background: rgba(15, 20, 32, 0.92);
+  border: 1px solid rgba(255,255,255,0.16);
+  box-shadow: 0 30px 90px rgba(0,0,0,0.65);
+}
+#clip-history-overlay {
+  position: fixed; inset: 0; z-index: 9200; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.42); backdrop-filter: blur(10px);
+}
+#clip-history-overlay.open { display: flex; }
+@media (max-width: 768px) {
+  .os-window:not(.minimized) {
+    left: 4px !important; right: 4px !important; top: 34px !important;
+    width: calc(100vw - 8px) !important; height: calc(100vh - 104px) !important;
+  }
+  #desktop-widgets { display: none !important; }
+  html[data-os="macos"] #taskbar { max-width: 96vw; padding: 5px 8px !important; }
+  html[data-os="macos"] #taskbar .tb-btn { width: 38px !important; height: 38px !important; }
+}
+
 </style>
+<meta name="description" content="CRYPTED OS 15.0 — Multi-OS browser desktop (Crypted, macOS, Windows, Linux) with 44 apps, Crypt AI voice assistant, and Supabase Cloud Sync." />
+<meta name="theme-color" content="#0a84ff" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://crypted-os.onrender.com/" />
+<meta property="og:title" content="CRYPTED OS 15.0 — Your Digital Space. Your Rules." />
+<meta property="og:description" content="Switch live between Crypted OS, macOS, Windows, and Linux in your browser. 44 apps, Crypt AI, Global Chat, Leaderboards & Cloud Sync." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="CRYPTED OS 15.0" />
+<meta name="twitter:description" content="Browser & Desktop OS with 4 OS modes, 44 apps, Crypt AI, and Supabase Cloud Sync." />
+<link rel="manifest" href="./manifest.json" />
 </head>
 <body>
 <div id="brightness-overlay"></div>
@@ -1991,7 +2102,25 @@ html[data-os="linux"] #notif-panel {
     { id: 'screenshot', name: 'Screenshot', category: 'Utilities', version: '1.0.0', desc: 'Capture your screen/tab as a PNG and preview or save it immediately.', size: [500, 380], min: [380, 300], core: false, desktop: false, multi: false,
       icon: (s=34) => badgeIcon('linear-gradient(135deg,#10b981,#0f766e)', iconSvg('<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>','#ccfbf1',24), s) },
     { id: 'webappmaker', name: 'Web App Pin', category: 'Productivity', version: '1.0.0', desc: 'Pin any website (YouTube, Discord, Spotify, TikTok) as a custom app inside CRYPTED OS.', size: [460, 420], min: [380, 340], core: false, desktop: false, multi: false,
-      icon: (s=34) => badgeIcon('linear-gradient(135deg,#f43f5e,#9333ea)', iconSvg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>','#ffe4e6',24), s) }
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#f43f5e,#9333ea)', iconSvg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>','#ffe4e6',24), s) },
+    { id: 'chat', name: 'Global Chat', category: 'Internet', version: '1.0.0', desc: 'Live community chat powered by Supabase for signed-in users across Web & EXE.', size: [540, 560], min: [380, 380], core: false, desktop: true, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#0ea5e9,#10b981)', iconSvg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>','#fff',24), s) },
+    { id: 'kanban', name: 'Task Board', category: 'Productivity', version: '1.0.0', desc: 'Kanban To-Do, Doing & Done board saved locally and synced to your cloud account.', size: [760, 500], min: [460, 340], core: false, desktop: true, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#6366f1,#0ea5e9)', iconSvg('<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="11" rx="1"/><rect x="17" y="4" width="4" height="14" rx="1"/>','#fff',24), s) },
+    { id: 'focus', name: 'Focus Timer', category: 'Productivity', version: '1.0.0', desc: 'Pomodoro work & break timer with animated ring, session counter & audio chimes.', size: [380, 480], min: [320, 400], core: false, desktop: true, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#f43f5e,#f97316)', iconSvg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>','#fff',24), s) },
+    { id: 'pdfviewer', name: 'Doc Viewer', category: 'Productivity', version: '1.0.0', desc: 'Open and read local PDF files and formatted Markdown documents cleanly.', size: [720, 540], min: [420, 320], core: false, desktop: true, multi: true,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#ef4444,#b91c1c)', iconSvg('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>','#fff',24), s) },
+    { id: 'wallstudio', name: 'Wallpaper Studio', category: 'Personalization', version: '1.0.0', desc: 'Design custom gradient & aurora desktop wallpapers and apply them in one click.', size: [620, 490], min: [420, 360], core: false, desktop: true, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#a855f7,#ec4899)', iconSvg('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2" fill="#fde047"/><path d="m21 15-5-5L5 20"/>','#fff',24), s) },
+    { id: 'synth', name: 'Synth Studio', category: 'Multimedia', version: '1.0.0', desc: 'Playable Web Audio polyphonic mini-synth keyboard with live spectrum visualizer.', size: [680, 460], min: [440, 340], core: false, desktop: true, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#8b5cf6,#06b6d4)', iconSvg('<path d="M3 12h3l2-6 4 12 3-8 2 2h4"/>','#fff',24), s) },
+    { id: 'leaderboards', name: 'Leaderboards', category: 'Games', version: '1.0.0', desc: 'Global high-score boards synced via Supabase for all built-in arcade & 3D games.', size: [560, 500], min: [380, 340], core: false, desktop: true, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#f59e0b,#ef4444)', iconSvg('<path d="M6 4h12v4a6 6 0 0 1-12 0V4Z"/><path d="M12 14v5M8 20h8M6 6H4v2a3 3 0 0 0 2 2.8M18 6h2v2a3 3 0 0 1-2 2.8"/>','#fef08a',24), s) },
+    { id: 'soundscapes', name: 'Soundscapes', category: 'Multimedia', version: '1.0.0', desc: 'Offline procedural ambient noise mixer (Rain, Ocean Wind, Vinyl, Space Drone).', size: [460, 440], min: [340, 340], core: false, desktop: true, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#0ea5e9,#14b8a6)', iconSvg('<path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M3 17c2-3 4-3 6 0s4 3 6 0 4-3 6 0"/>','#fff',24), s) },
+    { id: 'feedback', name: "What's New & Feedback", category: 'System', version: '1.0.0', desc: 'Changelog, PWA install button, bug reports & feature requests sent straight to Supabase.', size: [520, 500], min: [380, 340], core: false, desktop: true, multi: false,
+      icon: (s=34) => badgeIcon('linear-gradient(135deg,#8b5cf6,#ec4899)', iconSvg('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>','#fff',24), s) }
   ];
   const getApp = (id) => APP_REGISTRY.find(a => a.id === id);
 
@@ -2063,7 +2192,7 @@ html[data-os="linux"] #notif-panel {
       clock:'Clock', media:'QuickTime Player', photos:'Photos', taskmgr:'Activity Monitor',
       store:'App Store', code:'Xcode', paint:'Preview', screenshot:'Screenshot',
       recorder:'Screen Capture', radio:'Apple Music', weather:'Weather', skydive:'Siri · Crypt AI',
-      defrag:'Disk Utility', regedit:'Defaults Editor', docs:'macOS Help', virustest:'XProtect Test'
+      defrag:'Disk Utility', regedit:'Defaults Editor', docs:'macOS Help', virustest:'XProtect Test', chat:'Messages Lounge', kanban:'Freeform Board', focus:'Focus', pdfviewer:'Books · PDF', wallstudio:'Wallpaper Studio', synth:'GarageBand Mini', leaderboards:'Game Center', soundscapes:'Background Sounds', feedback:'Feedback Assistant'
     },
     windows: {
       explorer:'File Explorer', browser:'Microsoft Edge', terminal:'Windows Terminal', splitterm:'PowerShell',
@@ -2071,7 +2200,7 @@ html[data-os="linux"] #notif-panel {
       clock:'Clock', media:'Media Player', photos:'Photos', taskmgr:'Task Manager',
       store:'Microsoft Store', code:'VS Code', paint:'Paint', screenshot:'Snipping Tool',
       recorder:'Clipchamp', radio:'Groove Radio', weather:'Weather', skydive:'Copilot · Crypt',
-      defrag:'Defragmenter', regedit:'Registry Editor', docs:'Windows Help', virustest:'Defender Test'
+      defrag:'Defragmenter', regedit:'Registry Editor', docs:'Windows Help', virustest:'Defender Test', chat:'Community Chat', kanban:'Planner Board', focus:'Focus Sessions', pdfviewer:'PDF Reader', wallstudio:'Theme Studio', synth:'Sound Synth', leaderboards:'Xbox Scores', soundscapes:'Ambient Audio', feedback:'Feedback Hub'
     },
     linux: {
       explorer:'Files', browser:'Firefox', terminal:'GNOME Terminal', splitterm:'Terminator',
@@ -2079,7 +2208,7 @@ html[data-os="linux"] #notif-panel {
       clock:'Clocks', media:'Videos', photos:'Image Viewer', taskmgr:'System Monitor',
       store:'Ubuntu Software', code:'VSCodium', paint:'GIMP', screenshot:'Screenshot',
       recorder:'OBS Capture', radio:'Rhythmbox', weather:'Weather', skydive:'Crypt AI',
-      defrag:'Disks', regedit:'dconf Editor', docs:'Man Pages', virustest:'ClamAV Test'
+      defrag:'Disks', regedit:'dconf Editor', docs:'Man Pages', virustest:'ClamAV Test', chat:'Element Lounge', kanban:'Kanban Board', focus:'Pomodoro', pdfviewer:'Evince Viewer', wallstudio:'GNOME Themes', synth:'Hydrogen Synth', leaderboards:'High Scores', soundscapes:'Blanket Audio', feedback:'Bug Reporter'
     }
   };
 
@@ -2691,6 +2820,11 @@ html[data-os="linux"] #notif-panel {
         window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
       });
       el.addEventListener('dblclick', e => { e.stopPropagation(); openApp(id); });
+      el.addEventListener('click', e => {
+        if (window.innerWidth <= 768 || window.matchMedia?.('(pointer: coarse)').matches) {
+          e.stopPropagation(); openApp(id);
+        }
+      });
       el.addEventListener('contextmenu', e => {
         e.preventDefault(); e.stopPropagation();
         showContextMenu(e.clientX, e.clientY, [
@@ -3201,7 +3335,7 @@ html[data-os="linux"] #notif-panel {
       explorer: mountExplorer, settings: mountSettings, browser: mountBrowser, terminal: mountTerminal,
       notes: mountNotes, calculator: mountCalculator, calendar: mountCalendar, clock: mountClock,
       media: mountMedia, photos: mountPhotos, taskmgr: mountTaskManager, store: mountAppStore,
-      code: mountCodeEditor, paint: mountPaint, game2048: mount2048, minesweeper: mountMinesweeper, beatmaker: mountBeatMaker, virustest: mountVirusTest, snake: mountSnake, defrag: mountDefrag, regedit: mountRegEdit, achievements: mountAchievements, docs: mountDocsWiki, splitterm: mountSplitTerm, flappy: mountFlappy, tetris: mountTetris, recorder: mountRecorder, maze3d: mountMaze3D, stardrift3d: mountStarDrift3D, racer3d: mountRacer3D, skydive: mountSkydiveAI, radio: mountRadio, weather: mountWeather, screenshot: mountScreenshot, webappmaker: mountWebAppMaker
+      code: mountCodeEditor, paint: mountPaint, game2048: mount2048, minesweeper: mountMinesweeper, beatmaker: mountBeatMaker, virustest: mountVirusTest, snake: mountSnake, defrag: mountDefrag, regedit: mountRegEdit, achievements: mountAchievements, docs: mountDocsWiki, splitterm: mountSplitTerm, flappy: mountFlappy, tetris: mountTetris, recorder: mountRecorder, maze3d: mountMaze3D, stardrift3d: mountStarDrift3D, racer3d: mountRacer3D, skydive: mountSkydiveAI, radio: mountRadio, weather: mountWeather, screenshot: mountScreenshot, webappmaker: mountWebAppMaker, chat: mountGlobalChat, kanban: mountKanban, focus: mountFocusTimer, pdfviewer: mountPdfViewer, wallstudio: mountWallStudio, synth: mountSynthStudio, leaderboards: mountLeaderboards, soundscapes: mountSoundscapes, feedback: mountFeedback
     })[win.appId]?.(body, win);
   }
 
@@ -3444,7 +3578,7 @@ html[data-os="linux"] #notif-panel {
             <div style="display:flex;flex-direction:column;gap:9px;">
               ${authMode==='signup' ? `<div><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px;">Username</label><input class="field" id="${win.id}-sb-user" placeholder="e.g. kim" autocomplete="username" /></div>` : ''}
               <div><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px;">Email (Gmail supported)</label><input class="field" type="email" id="${win.id}-sb-email" placeholder="you@gmail.com" autocomplete="email" /></div>
-              <div><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px;">Password (min 8 chars)</label><input class="field" type="password" id="${win.id}-sb-pass" placeholder="••••••••" autocomplete="${authMode==='signup'?'new-password':'current-password'}" /></div>
+              <div><label style="font-size:11px;color:var(--text-muted);display:block;margin-bottom:4px;">Password (min 8 chars)</label><div style="display:flex;gap:6px;align-items:center;"><input class="field" type="password" id="${win.id}-sb-pass" placeholder="••••••••" style="flex:1;" autocomplete="${authMode==='signup'?'new-password':'current-password'}" /><button class="btn btn-sm" type="button" id="${win.id}-sb-eye" title="Show/Hide password">👁</button></div></div>
               ${errMsg ? `<div style="font-size:11.5px;color:#f87171;">${esc(errMsg)}</div>` : ''}
               ${statusMsg ? `<div style="font-size:11.5px;color:#34d399;">${esc(statusMsg)}</div>` : ''}
               <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;">
@@ -3454,18 +3588,24 @@ html[data-os="linux"] #notif-panel {
             </div>
           </div>`;
         }
-        html += `<div class="card" style="font-size:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong>Supabase Connection ${cfg.configured ? '<span style="color:#22c55e;">● Connected</span>' : '<span style="color:#fbbf24;">● Setup needed</span>'}</strong>
-            <span class="badge">Anon Key Only</span>
-          </div>
-          <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Paste your Project URL &amp; public <strong>anon / publishable</strong> key. <code>service_role</code> keys are blocked automatically for safety.</div>
-          <div style="display:flex;flex-direction:column;gap:7px;">
-            <input class="field" id="${win.id}-sb-url" placeholder="https://your-project.supabase.co" value="${esc(cfg.url)}" />
-            <input class="field" id="${win.id}-sb-key" type="password" placeholder="Public anon / publishable key (never service_role)" value="${esc(cfg.anonKey)}" />
-            <div style="display:flex;gap:8px;"><button class="btn btn-sm" id="${win.id}-sb-savecfg">Save Connection</button><button class="btn btn-sm" id="${win.id}-sb-clrcfg">Clear</button></div>
-          </div>
-        </div>`;
+        if (!cfg.configured) {
+          html += `<div class="card" style="font-size:12px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <strong>Cloud Setup <span style="color:#fbbf24;">● Not configured</span></strong>
+              <span class="badge">Anon Key Only</span>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Paste your Project URL &amp; public <strong>anon / publishable</strong> key. <code>service_role</code> keys are blocked automatically.</div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <input class="field" id="${win.id}-sb-url" placeholder="https://your-project.supabase.co" value="" />
+              <input class="field" id="${win.id}-sb-key" type="password" placeholder="Public anon / publishable key" value="" />
+              <div style="display:flex;gap:8px;"><button class="btn btn-sm" id="${win.id}-sb-savecfg">Save Connection</button></div>
+            </div>
+          </div>`;
+        } else {
+          html += `<div style="font-size:11px;color:var(--text-muted);display:flex;align-items:center;gap:6px;padding:4px 2px;">
+            <span style="color:#22c55e;">●</span><span>Cloud Sync connected securely · Encrypted in transit (HTTPS) &amp; isolated per user (RLS)</span>
+          </div>`;
+        }
       } else if (tab === 'osmode') {
         const curOs = getOsMode();
         const modeList = ['crypted', 'macos', 'windows', 'linux'];
@@ -3475,7 +3615,10 @@ html[data-os="linux"] #notif-panel {
               <h3 style="margin:0;">OS Experience & Shell Mode</h3>
               <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">Switch the entire shell layout, app names, default wallpaper, window controls & boot screen.</div>
             </div>
-            <button class="btn btn-sm" id="${win.id}-preview-boot">▶ Preview ${esc(OS_MODES[curOs].name)} Boot</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm" id="${win.id}-open-picker">✨ OS Picker</button>
+              <button class="btn btn-sm" id="${win.id}-preview-boot">▶ Preview ${esc(OS_MODES[curOs].name)} Boot</button>
+            </div>
           </div>
           <div class="os-mode-grid">
             ${modeList.map(mid => {
@@ -3517,6 +3660,13 @@ html[data-os="linux"] #notif-panel {
           <div class="card" style="margin-top:14px;display:flex;flex-direction:column;gap:10px;font-size:12px;">
             <label style="display:flex;justify-content:space-between;align-items:center;"><span>Switch wallpaper to OS default automatically</span><input type="checkbox" id="${win.id}-oswp" ${p.osSwitchWp!==false?'checked':''} /></label>
             <label style="display:flex;justify-content:space-between;align-items:center;"><span>Play OS boot screen when switching</span><input type="checkbox" id="${win.id}-osboot" ${p.osSwitchBoot!==false?'checked':''} /></label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding-top:6px;border-top:1px solid var(--border);">
+              <span style="color:var(--text-muted);font-size:11px;">Workspaces:</span>
+              <button class="btn btn-sm" data-ws="study">📚 Study</button>
+              <button class="btn btn-sm" data-ws="gaming">🎮 Gaming</button>
+              <button class="btn btn-sm" data-ws="dev">💻 Dev</button>
+              <button class="btn btn-sm" id="${win.id}-os-reset" style="margin-left:auto;">↺ Reset Default OS</button>
+            </div>
           </div>`;
       } else if (tab === 'personalization') {
         html = `<h3 style="margin:0 0 12px;">Wallpaper & Background</h3>
@@ -3622,6 +3772,7 @@ html[data-os="linux"] #notif-panel {
       body.innerHTML = `<div class="app-shell"><div class="app-sidebar">${tabs.map(([id,l])=>`<button class="side-btn ${tab===id?'active':''}" data-tab="${id}">${l}</button>`).join('')}</div><div class="app-main">${html}</div></div>`;
       body.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); });
       const bindSb = (id, fn) => { const el = document.getElementById(`${win.id}-${id}`); if (el) el.onclick = fn; };
+      bindSb('sb-eye', () => { const pi = document.getElementById(`${win.id}-sb-pass`); if (pi) pi.type = pi.type === 'password' ? 'text' : 'password'; });
       bindSb('sb-mode-up', () => { win.__sbAuthMode = 'signup'; win.__sbErr = ''; win.__sbMsg = ''; render(); });
       bindSb('sb-mode-in', () => { win.__sbAuthMode = 'signin'; win.__sbErr = ''; win.__sbMsg = ''; render(); });
       bindSb('sb-savecfg', () => {
@@ -3673,6 +3824,17 @@ html[data-os="linux"] #notif-panel {
       if (osbtEl) osbtEl.onchange = e => { p.osSwitchBoot = e.target.checked; savePrefs(); };
       const pbootEl = document.getElementById(`${win.id}-preview-boot`);
       if (pbootEl) pbootEl.onclick = () => runBootScreen(() => {}, true);
+      const pkEl = document.getElementById(`${win.id}-open-picker`);
+      if (pkEl) pkEl.onclick = () => showFirstBootOsPicker(true);
+      const rstEl = document.getElementById(`${win.id}-os-reset`);
+      if (rstEl) rstEl.onclick = () => { applyOsMode('crypted', { applyDefaultWp: true, applyAccent: true, replayBoot: false }); render(); };
+      body.querySelectorAll('[data-ws]').forEach(b => b.onclick = () => {
+        const ws = b.dataset.ws;
+        if (ws === 'study') { applyOsMode('macos', { applyDefaultWp: true, applyAccent: true }); openApp('focus'); openApp('notes'); }
+        else if (ws === 'gaming') { applyOsMode('crypted', { applyDefaultWp: true, applyAccent: true }); openApp('leaderboards'); openApp('soundscapes'); }
+        else { applyOsMode('linux', { applyDefaultWp: true, applyAccent: true }); openApp('terminal'); openApp('code'); }
+        render();
+      });
       body.querySelectorAll('[data-wp]').forEach(b => b.onclick = () => { const vid=document.getElementById('wp-video'); if(vid){vid.pause();vid.classList.remove('active');} p.wallpaper = b.dataset.wp; savePrefs(); applyPrefs(); render(); });
       body.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { p.theme = b.dataset.th; savePrefs(); applyPrefs(); render(); });
       body.querySelectorAll('[data-ac]').forEach(b => b.onclick = () => { p.accent = b.dataset.ac; savePrefs(); applyPrefs(); render(); });
@@ -3748,7 +3910,8 @@ html[data-os="linux"] #notif-panel {
 
   /* 3. WEB BROWSER (v3.5 — Live Wikipedia Search/Reader, Internal Pages, History, Zoom, Fallback) */
   function mountBrowser(body, win) {
-    let tabs = [{ id: uid('tab'), title: 'CRYPTED Start', url: 'crypted://home', hist: ['crypted://home'], idx: 0, priv: false, data: null, loading: false }];
+    const brHomeTitle = getOsMode() === 'macos' ? 'Start Page' : getOsMode() === 'windows' ? 'New Tab' : getOsMode() === 'linux' ? 'Firefox Home' : 'CRYPTED Start';
+    let tabs = [{ id: uid('tab'), title: brHomeTitle, url: 'crypted://home', hist: ['crypted://home'], idx: 0, priv: false, data: null, loading: false }];
     let activeId = tabs[0].id;
     let showHist = false;
     let zoom = 100;
@@ -6881,10 +7044,658 @@ html[data-os="linux"] #notif-panel {
     }
     draw();
   }
+
+  /* ================= CRYPTED OS 14.0: 6 NEW APPS ================= */
+
+  /* 36. GLOBAL CHAT LOUNGE (Supabase-powered community chat) */
+  function mountGlobalChat(body, win) {
+    let msgs = [];
+    let status = 'Loading messages...';
+    let timer = null;
+    let lastSendAt = 0;
+    const ses = sbGetSession();
+    const myId = ses?.user?.id || null;
+    const myName = ses?.user?.user_metadata?.username || state.prefs.profileName || 'Guest';
+
+    async function loadMsgs() {
+      if (!sbGetConfig().configured) {
+        status = 'Connect Supabase to chat live across Web & EXE.';
+        render(); return;
+      }
+      try {
+        const rows = await sbFetch('/rest/v1/chat_messages?select=id,user_id,username,os_mode,message,created_at&order=created_at.desc&limit=50', { method: 'GET' }, false);
+        msgs = Array.isArray(rows) ? rows.reverse() : [];
+        status = ses ? `Live as @${myName} (${msgs.length} msgs)` : `Read-only guest — Sign in to send (${msgs.length} msgs)`;
+      } catch (e) {
+        status = 'Run updated supabase-setup.sql to enable chat_messages table.';
+      }
+      render();
+    }
+    async function sendMsg(text) {
+      const clean = String(text || '').trim().slice(0, 500);
+      if (!clean) return;
+      if (Date.now() - lastSendAt < 3000) {
+        notify('Slow down', 'Please wait 3 seconds between messages.');
+        return;
+      }
+      lastSendAt = Date.now();
+      if (!ses?.access_token) {
+        notify('Sign in required', 'Open Settings → Account & Cloud to sign in and chat.');
+        openApp('settings', { tab: 'account' });
+        return;
+      }
+      try {
+        await sbFetch('/rest/v1/chat_messages', {
+          method: 'POST',
+          headers: { 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ user_id: myId, username: myName, os_mode: getOsMode(), message: clean })
+        }, true);
+        if (typeof sfx !== 'undefined' && sfx.click) sfx.click();
+        await loadMsgs();
+      } catch (e) {
+        notify('Chat Error', e.message || 'Could not send message.');
+      }
+    }
+    function render() {
+      const listHtml = msgs.length
+        ? msgs.map(m => {
+            const mine = myId && m.user_id === myId;
+            const t = m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' }) : '';
+            const osTag = m.os_mode ? m.os_mode.toUpperCase() : 'OS';
+            return `<div style="display:flex;flex-direction:column;align-items:${mine?'flex-end':'flex-start'};margin-bottom:8px;">
+              <div style="font-size:10px;color:var(--text-muted);margin:0 4px 3px;display:flex;align-items:center;gap:6px;"><span>@${esc(m.username)} · ${esc(osTag)} · ${esc(t)}</span>${mine?`<button data-cdel="${m.id}" title="Delete" style="border:none;background:none;color:#f87171;cursor:pointer;font-size:11px;padding:0;">×</button>`:''}</div>
+              <div style="max-width:78%;padding:8px 12px;border-radius:14px;font-size:12.5px;line-height:1.4;${mine?'background:var(--accent);color:#fff;border-bottom-right-radius:4px;':'background:rgba(255,255,255,0.09);border:1px solid var(--border);border-bottom-left-radius:4px;'}">${esc(m.message)}</div>
+            </div>`;
+          }).join('')
+        : `<div style="text-align:center;color:var(--text-muted);font-size:12px;padding:36px 16px;">${esc(status)}</div>`;
+
+      body.innerHTML = `<div style="display:flex;flex-direction:column;height:100%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);font-size:11.5px;">
+          <span style="color:var(--text-muted);">${esc(status)}</span>
+          <button class="btn btn-sm" id="${win.id}-chat-ref">↻ Refresh</button>
+        </div>
+        <div id="${win.id}-chat-list" style="flex:1;overflow-y:auto;padding:12px;">${listHtml}</div>
+        <form id="${win.id}-chat-form" style="display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--border);">
+          <input class="field" id="${win.id}-chat-inp" placeholder="${ses?'Message the CRYPTED lounge...':'Sign in under Settings → Account to chat'}" autocomplete="off" />
+          <button class="btn btn-primary" type="submit">Send</button>
+        </form>
+      </div>`;
+      const listEl = document.getElementById(`${win.id}-chat-list`);
+      if (listEl) listEl.scrollTop = listEl.scrollHeight;
+      document.getElementById(`${win.id}-chat-ref`)?.addEventListener('click', loadMsgs);
+      body.querySelectorAll('[data-cdel]').forEach(b => b.onclick = async () => {
+        try {
+          await sbFetch(`/rest/v1/chat_messages?id=eq.${encodeURIComponent(b.dataset.cdel)}`, { method: 'DELETE' }, true);
+          await loadMsgs();
+        } catch (err) { notify('Delete Failed', err.message); }
+      });
+      document.getElementById(`${win.id}-chat-form`)?.addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById(`${win.id}-chat-inp`);
+        const v = inp.value; inp.value = '';
+        sendMsg(v);
+      });
+    }
+    render();
+    loadMsgs();
+    timer = setInterval(() => { if (document.body.contains(body)) loadMsgs(); }, 6000);
+    win.cleanup = () => clearInterval(timer);
+  }
+
+  /* 37. KANBAN TASK BOARD */
+  function mountKanban(body, win) {
+    const KEY = 'crypted_kanban_v1';
+    let tasks = [];
+    try { tasks = JSON.parse(localStorage.getItem(KEY) || 'null') || null; } catch {}
+    if (!Array.isArray(tasks)) {
+      tasks = [
+        { id: uid('kb'), title: 'Try Multi-OS Mode in Settings', col: 'todo', pri: 'High' },
+        { id: uid('kb'), title: 'Customize Wallpaper Studio', col: 'doing', pri: 'Normal' },
+        { id: uid('kb'), title: 'Connect Supabase Cloud Sync', col: 'done', pri: 'High' }
+      ];
+    }
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch {}
+      state.prefs.kanban = tasks; savePrefs();
+    };
+    const cols = [['todo','To Do','#38bdf8'],['doing','In Progress','#fbbf24'],['done','Done','#34d399']];
+    function render() {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;height:100%;padding:12px;gap:10px;">
+        <form id="${win.id}-kb-form" style="display:flex;gap:8px;">
+          <input class="field" id="${win.id}-kb-inp" placeholder="Add a new task..." style="flex:1;" />
+          <select class="field" id="${win.id}-kb-pri" style="width:110px;"><option>Normal</option><option>High</option><option>Low</option></select>
+          <button class="btn btn-primary" type="submit">+ Add</button>
+        </form>
+        <div style="flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;overflow:auto;">
+          ${cols.map(([cid, label, col]) => {
+            const list = tasks.filter(t => t.col === cid);
+            return `<div class="card" style="display:flex;flex-direction:column;gap:8px;padding:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:${col};">
+                <span>${label}</span><span class="badge">${list.length}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px;flex:1;overflow-y:auto;">
+                ${list.map(t => `<div style="padding:9px;border-radius:9px;background:rgba(255,255,255,0.05);border:1px solid var(--border);font-size:12px;">
+                  <div style="margin-bottom:6px;line-height:1.35;">${esc(t.title)}</div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+                    <span class="badge" style="font-size:9.5px;">${esc(t.pri)}</span>
+                    <div style="display:flex;gap:3px;">
+                      ${cid!=='todo'?`<button class="btn btn-sm" style="padding:2px 6px;" data-kb-mv="${t.id}" data-dir="${cid==='done'?'doing':'todo'}">←</button>`:''}
+                      ${cid!=='done'?`<button class="btn btn-sm" style="padding:2px 6px;" data-kb-mv="${t.id}" data-dir="${cid==='todo'?'doing':'done'}">→</button>`:''}
+                      <button class="btn btn-sm" style="padding:2px 6px;" data-kb-del="${t.id}">×</button>
+                    </div>
+                  </div>
+                </div>`).join('')}
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+      document.getElementById(`${win.id}-kb-form`).onsubmit = e => {
+        e.preventDefault();
+        const inp = document.getElementById(`${win.id}-kb-inp`);
+        const pri = document.getElementById(`${win.id}-kb-pri`).value;
+        const v = inp.value.trim(); if (!v) return;
+        tasks.unshift({ id: uid('kb'), title: v, col: 'todo', pri });
+        save(); render();
+      };
+      body.querySelectorAll('[data-kb-mv]').forEach(b => b.onclick = () => {
+        const t = tasks.find(x => x.id === b.dataset.kbMv);
+        if (t) { t.col = b.dataset.dir; save(); render(); }
+      });
+      body.querySelectorAll('[data-kb-del]').forEach(b => b.onclick = () => {
+        tasks = tasks.filter(x => x.id !== b.dataset.kbDel); save(); render();
+      });
+    }
+    render();
+  }
+
+  /* 38. FOCUS / POMODORO TIMER */
+  function mountFocusTimer(body, win) {
+    const PRESETS = { work: 25*60, short: 5*60, long: 15*60 };
+    let mode = 'work', total = PRESETS.work, left = PRESETS.work, running = false, iv = null, sessions = 0;
+    const fmt = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    const R = 82, C = 2 * Math.PI * R;
+    function stop() { running = false; clearInterval(iv); iv = null; }
+    function toggle() {
+      if (running) { stop(); render(); return; }
+      running = true;
+      iv = setInterval(() => {
+        if (left > 0) { left--; render(); }
+        else {
+          stop();
+          if (mode === 'work') sessions++;
+          try { if (typeof sfx !== 'undefined' && sfx.notify) sfx.notify(); } catch {}
+          notify('Focus Timer Done', mode === 'work' ? 'Great session! Time for a short break.' : 'Break finished — back to focus!');
+          render();
+        }
+      }, 1000);
+      render();
+    }
+    function render() {
+      const pct = total ? left / total : 0;
+      const offset = C * (1 - pct);
+      body.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;padding:18px;text-align:center;">
+        <div style="display:flex;gap:6px;">
+          ${[['work','Focus 25m'],['short','Short 5m'],['long','Long 15m']].map(([k,l]) => `<button class="btn btn-sm ${mode===k?'btn-primary':''}" data-fm="${k}">${l}</button>`).join('')}
+        </div>
+        <div style="position:relative;width:196px;height:196px;display:flex;align-items:center;justify-content:center;">
+          <svg width="196" height="196" viewBox="0 0 196 196" style="transform:rotate(-90deg);">
+            <circle cx="98" cy="98" r="${R}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10"/>
+            <circle cx="98" cy="98" r="${R}" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${offset}" style="transition:stroke-dashoffset 0.6s ease;"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div style="font-size:38px;font-weight:700;font-variant-numeric:tabular-nums;">${fmt(left)}</div>
+            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">${mode==='work'?'Focus':'Break'}</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" id="${win.id}-fm-go" style="min-width:110px;">${running?'Pause':'Start'}</button>
+          <button class="btn" id="${win.id}-fm-rs">Reset</button>
+        </div>
+        <div class="badge">Completed sessions: ${sessions}</div>
+      </div>`;
+      body.querySelectorAll('[data-fm]').forEach(b => b.onclick = () => {
+        stop(); mode = b.dataset.fm; total = PRESETS[mode]; left = total; render();
+      });
+      document.getElementById(`${win.id}-fm-go`).onclick = toggle;
+      document.getElementById(`${win.id}-fm-rs`).onclick = () => { stop(); left = total; render(); };
+    }
+    render();
+    win.cleanup = () => stop();
+  }
+
+  /* 39. PDF & MARKDOWN VIEWER */
+  function mountPdfViewer(body, win) {
+    let curName = 'Welcome Guide.md', curType = 'md', blobUrl = null;
+    let curText = '# CRYPTED OS Doc Viewer\n\nOpen any local **.pdf**, **.md**, or **.txt** file from your computer using the button above.\n\n- Works **100% offline**\n- Clean Markdown formatting\n- Inline native PDF rendering';
+    const mdHtml = (s) => esc(s)
+      .replace(/^### (.*)$/gm, '<h3 style="margin:12px 0 4px;">$1</h3>')
+      .replace(/^## (.*)$/gm, '<h2 style="margin:14px 0 6px;">$1</h2>')
+      .replace(/^# (.*)$/gm, '<h1 style="margin:8px 0 8px;">$1</h1>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/`(.*?)`/g, '<code style="background:rgba(255,255,255,0.1);padding:1px 5px;border-radius:4px;">$1</code>')
+      .replace(/^- (.*)$/gm, '• $1<br>')
+      .replace(/\n\n/g, '<br><br>');
+    function render() {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;height:100%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border);gap:8px;">
+          <strong style="font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(curName)}</strong>
+          <label class="btn btn-primary btn-sm" style="cursor:pointer;">Open PDF / MD / TXT<input type="file" id="${win.id}-pdf-in" accept=".pdf,.md,.txt" style="display:none;" /></label>
+        </div>
+        <div style="flex:1;overflow:auto;background:rgba(0,0,0,0.18);">
+          ${curType==='pdf' && blobUrl
+            ? `<iframe src="${blobUrl}" style="width:100%;height:100%;border:none;background:#fff;"></iframe>`
+            : `<div style="padding:20px 24px;font-size:13.5px;line-height:1.6;max-width:740px;">${mdHtml(curText)}</div>`}
+        </div>
+      </div>`;
+      const inp = document.getElementById(`${win.id}-pdf-in`);
+      if (inp) inp.onchange = e => {
+        const f = e.target.files?.[0]; if (!f) return;
+        curName = f.name;
+        if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch {} blobUrl = null; }
+        if (f.type === 'application/pdf' || f.name.toLowerCase().endsWith('.pdf')) {
+          curType = 'pdf'; blobUrl = URL.createObjectURL(f); render();
+        } else {
+          curType = 'md';
+          const r = new FileReader(); r.onload = () => { curText = String(r.result || ''); render(); };
+          r.readAsText(f);
+        }
+      };
+    }
+    render();
+    win.cleanup = () => { if (blobUrl) try { URL.revokeObjectURL(blobUrl); } catch {} };
+  }
+
+  /* 40. WALLPAPER STUDIO */
+  function mountWallStudio(body, win) {
+    let c1 = '#0f172a', c2 = '#2563eb', c3 = '#a855f7', angle = 135;
+    const PRESETS = [
+      ['Ocean Dusk','#071024','#0ea5e9','#6366f1',135],
+      ['Sunset Neon','#1e1b4b','#ec4899','#f97316',125],
+      ['Ubuntu Glow','#2c001e','#77216f','#e95420',140],
+      ['Emerald Night','#022c22','#059669','#0ea5e9',150],
+      ['Midnight Rose','#0f0a19','#9333ea','#f43f5e',130],
+      ['Arctic Ice','#0c192c','#38bdf8','#e0f2fe',160]
+    ];
+    const grad = () => `linear-gradient(${angle}deg, ${c1} 0%, ${c2} 52%, ${c3} 100%)`;
+    function applyGrad() {
+      const cv = document.createElement('canvas'); cv.width = 1280; cv.height = 720;
+      const ctx = cv.getContext('2d');
+      const rad = angle * Math.PI / 180;
+      const g = ctx.createLinearGradient(640 - Math.cos(rad)*640, 360 - Math.sin(rad)*360, 640 + Math.cos(rad)*640, 360 + Math.sin(rad)*360);
+      g.addColorStop(0, c1); g.addColorStop(0.52, c2); g.addColorStop(1, c3);
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1280, 720);
+      const url = cv.toDataURL('image/jpeg', 0.88);
+      state.prefs.customWallpaper = url;
+      state.prefs.wallpaper = 'custom';
+      savePrefs(); applyPrefs();
+      notify('Wallpaper Applied', 'Custom gradient set as your desktop wallpaper.');
+    }
+    function render() {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;padding:14px;height:100%;overflow:auto;">
+        <div id="${win.id}-ws-prev" style="height:190px;border-radius:14px;border:1px solid var(--border);background:${grad()};box-shadow:0 12px 30px rgba(0,0,0,0.35);"></div>
+        <div class="card" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:center;font-size:12px;">
+          <label>Color 1<input type="color" id="${win.id}-ws-c1" value="${c1}" style="width:100%;height:32px;border:none;background:none;cursor:pointer;" /></label>
+          <label>Color 2<input type="color" id="${win.id}-ws-c2" value="${c2}" style="width:100%;height:32px;border:none;background:none;cursor:pointer;" /></label>
+          <label>Color 3<input type="color" id="${win.id}-ws-c3" value="${c3}" style="width:100%;height:32px;border:none;background:none;cursor:pointer;" /></label>
+          <label>Angle (${angle}°)<input type="range" id="${win.id}-ws-ang" min="0" max="360" value="${angle}" style="width:100%;" /></label>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          ${PRESETS.map(([name,a,b,c,ang],i) => `<button class="btn btn-sm" data-wsp="${i}" style="justify-content:flex-start;gap:8px;"><span style="width:18px;height:18px;border-radius:5px;background:linear-gradient(${ang}deg,${a},${b},${c});flex-shrink:0;"></span>${name}</button>`).join('')}
+        </div>
+        <button class="btn btn-primary" id="${win.id}-ws-apply">Apply as Desktop Wallpaper</button>
+      </div>`;
+      const upd = () => { const pv = document.getElementById(`${win.id}-ws-prev`); if (pv) pv.style.background = grad(); };
+      document.getElementById(`${win.id}-ws-c1`).oninput = e => { c1 = e.target.value; upd(); };
+      document.getElementById(`${win.id}-ws-c2`).oninput = e => { c2 = e.target.value; upd(); };
+      document.getElementById(`${win.id}-ws-c3`).oninput = e => { c3 = e.target.value; upd(); };
+      document.getElementById(`${win.id}-ws-ang`).oninput = e => { angle = Number(e.target.value); upd(); };
+      body.querySelectorAll('[data-wsp]').forEach(b => b.onclick = () => {
+        const [,a,bb,cc,ang] = PRESETS[Number(b.dataset.wsp)];
+        c1=a; c2=bb; c3=cc; angle=ang; render();
+      });
+      document.getElementById(`${win.id}-ws-apply`).onclick = applyGrad;
+    }
+    render();
+  }
+
+  /* 41. SYNTH STUDIO & AUDIO VISUALIZER */
+  function mountSynthStudio(body, win) {
+    const KEYS = [
+      ['C4',261.63,'A'],['D4',293.66,'S'],['E4',329.63,'D'],['F4',349.23,'F'],
+      ['G4',392.00,'G'],['A4',440.00,'H'],['B4',493.88,'J'],['C5',523.25,'K']
+    ];
+    let wave = 'triangle', energy = 0, raf = null;
+    body.innerHTML = `<div style="display:flex;flex-direction:column;height:100%;padding:14px;gap:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:12px;color:var(--text-muted);">Click keys or press <strong>A–K</strong> on your keyboard</div>
+        <select class="field" id="${win.id}-sy-wave" style="width:130px;">
+          <option value="triangle">Triangle</option><option value="sine">Sine</option><option value="sawtooth">Sawtooth</option><option value="square">Square</option>
+        </select>
+      </div>
+      <canvas id="${win.id}-sy-cv" width="620" height="160" style="width:100%;height:150px;border-radius:12px;background:#070a14;border:1px solid var(--border);"></canvas>
+      <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;flex:1;min-height:110px;">
+        ${KEYS.map(([note,freq,key]) => `<button class="btn" data-freq="${freq}" data-k="${key}" style="flex-direction:column;justify-content:flex-end;padding:12px 4px;border-radius:10px;background:rgba(255,255,255,0.09);font-weight:700;">
+          <span>${note}</span><span style="font-size:10px;color:var(--text-muted);">${key}</span>
+        </button>`).join('')}
+      </div>
+    </div>`;
+    const play = (freq) => {
+      energy = 1;
+      try {
+        const ac = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ac.createOscillator(), g = ac.createGain();
+        o.type = wave; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.001, ac.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.18, ac.currentTime + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.55);
+        o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.58);
+      } catch {}
+    };
+    document.getElementById(`${win.id}-sy-wave`).onchange = e => { wave = e.target.value; };
+    body.querySelectorAll('[data-freq]').forEach(b => b.onclick = () => play(Number(b.dataset.freq)));
+    const onKey = e => {
+      if (!document.body.contains(body) || ['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)) return;
+      const hit = KEYS.find(k => k[2].toLowerCase() === e.key.toLowerCase());
+      if (hit) play(hit[1]);
+    };
+    window.addEventListener('keydown', onKey);
+    const cv = document.getElementById(`${win.id}-sy-cv`), ctx = cv.getContext('2d');
+    let phase = 0;
+    const draw = () => {
+      raf = requestAnimationFrame(draw);
+      phase += 0.09; energy *= 0.94;
+      ctx.fillStyle = '#070a14'; ctx.fillRect(0, 0, cv.width, cv.height);
+      const bars = 28, bw = cv.width / bars;
+      for (let i = 0; i < bars; i++) {
+        const h = 10 + (Math.sin(phase + i * 0.45) * 0.5 + 0.5) * (16 + energy * 115);
+        const gr = ctx.createLinearGradient(0, cv.height, 0, cv.height - h);
+        gr.addColorStop(0, '#38bdf8'); gr.addColorStop(1, '#a855f7');
+        ctx.fillStyle = gr;
+        ctx.fillRect(i * bw + 3, cv.height - h, bw - 6, h);
+      }
+    };
+    draw();
+    win.cleanup = () => { window.removeEventListener('keydown', onKey); if (raf) cancelAnimationFrame(raf); };
+  }
+
+
+  /* ================= CRYPTED OS 15.0: NEW APPS & SYSTEM UPGRADES ================= */
+
+  /* 42. GLOBAL GAME LEADERBOARDS (Supabase) */
+  function mountLeaderboards(body, win) {
+    const GAMES = [
+      ['2048','2048'],['snake','Neon Snake'],['tetris','Neon Tetris'],
+      ['flappy','Flappy Cyber'],['maze3d','Cyber Maze 3D'],['stardrift3d','Star Drift 3D'],['racer3d','Neon Racer 3D']
+    ];
+    let gameId = '2048', rows = [], msg = 'Loading scores...';
+    const ses = sbGetSession();
+    async function load() {
+      if (!sbGetConfig().configured) { msg = 'Connect Supabase to view live scores.'; render(); return; }
+      try {
+        const res = await sbFetch(`/rest/v1/game_scores?game_id=eq.${encodeURIComponent(gameId)}&select=username,score,os_mode,created_at&order=score.desc&limit=20`, { method: 'GET' }, false);
+        rows = Array.isArray(res) ? res : [];
+        msg = rows.length ? '' : 'No scores yet for this game — be the first!';
+      } catch {
+        rows = []; msg = 'Run updated supabase-setup.sql to enable game_scores table.';
+      }
+      render();
+    }
+    async function submitScore(val) {
+      const n = Math.floor(Number(val));
+      if (!Number.isFinite(n) || n <= 0) { notify('Invalid Score', 'Enter a positive score.'); return; }
+      if (!ses?.access_token) { notify('Sign in required', 'Sign in under Settings → Account & Cloud to post scores.'); return; }
+      try {
+        await sbFetch('/rest/v1/game_scores', {
+          method: 'POST', headers: { 'Prefer': 'return=minimal' },
+          body: JSON.stringify({ user_id: ses.user.id, username: ses.user.user_metadata?.username || state.prefs.profileName || 'Player', game_id: gameId, score: n, os_mode: getOsMode() })
+        }, true);
+        notify('Score Submitted!', `Posted ${n.toLocaleString()} to ${gameId} board.`);
+        await load();
+      } catch (e) { notify('Submit Error', e.message); }
+    }
+    function render() {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;height:100%;padding:12px;gap:10px;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <select class="field" id="${win.id}-lb-g" style="width:160px;">${GAMES.map(([id,nm]) => `<option value="${id}" ${id===gameId?'selected':''}>${nm}</option>`).join('')}</select>
+          <input class="field" id="${win.id}-lb-sc" type="number" min="1" placeholder="Submit score..." style="flex:1;min-width:110px;" />
+          <button class="btn btn-primary btn-sm" id="${win.id}-lb-sub">Post</button>
+          <button class="btn btn-sm" id="${win.id}-lb-ref">↻</button>
+        </div>
+        <div class="card" style="flex:1;overflow-y:auto;padding:8px;">
+          ${rows.length ? rows.map((r,i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid var(--border);font-size:12.5px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <strong style="width:24px;color:${i===0?'#fbbf24':i===1?'#cbd5e1':i===2?'#fb923c':'var(--text-muted)'};">#${i+1}</strong>
+              <span>@${esc(r.username)}</span>
+              <span class="badge" style="font-size:9.5px;">${esc((r.os_mode||'os').toUpperCase())}</span>
+            </div>
+            <strong style="color:var(--accent);font-variant-numeric:tabular-nums;">${Number(r.score).toLocaleString()}</strong>
+          </div>`).join('') : `<div style="text-align:center;color:var(--text-muted);font-size:12px;padding:30px 10px;">${esc(msg)}</div>`}
+        </div>
+      </div>`;
+      document.getElementById(`${win.id}-lb-g`).onchange = e => { gameId = e.target.value; load(); };
+      document.getElementById(`${win.id}-lb-ref`).onclick = load;
+      document.getElementById(`${win.id}-lb-sub`).onclick = () => submitScore(document.getElementById(`${win.id}-lb-sc`).value);
+    }
+    render(); load();
+  }
+
+  /* 43. AMBIENT SOUNDSCAPES MIXER (100% offline Web Audio noise & drone synths) */
+  function mountSoundscapes(body, win) {
+    let ac = null;
+    const nodes = {};
+    const tracks = [
+      ['rain', 'Soft Rain', 'Filtered white noise shower'],
+      ['ocean', 'Ocean Wind', 'Gentle low-pass rolling breeze'],
+      ['vinyl', 'Warm Vinyl Hum', 'Cozy lo-fi room tone'],
+      ['space', 'Space Drone', 'Deep calming harmonic pad']
+    ];
+    function ensureAc() { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
+    function setVol(id, v) {
+      const vol = Number(v) / 100;
+      if (vol <= 0.01) { if (nodes[id]) { try { nodes[id].stop(); } catch {} delete nodes[id]; } return; }
+      const ctx = ensureAc();
+      if (!nodes[id]) {
+        let src, g = ctx.createGain();
+        g.gain.value = vol * 0.25;
+        if (id === 'space') {
+          src = ctx.createOscillator(); src.type = 'sine'; src.frequency.value = 65.41;
+          src.connect(g); g.connect(ctx.destination); src.start();
+          nodes[id] = { gain: g, stop: () => src.stop() };
+        } else {
+          const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+          src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+          const flt = ctx.createBiquadFilter();
+          flt.type = id === 'vinyl' ? 'bandpass' : 'lowpass';
+          flt.frequency.value = id === 'rain' ? 1400 : id === 'ocean' ? 320 : 620;
+          src.connect(flt); flt.connect(g); g.connect(ctx.destination); src.start();
+          nodes[id] = { gain: g, stop: () => src.stop() };
+        }
+      } else {
+        nodes[id].gain.gain.value = vol * 0.25;
+      }
+    }
+    body.innerHTML = `<div style="display:flex;flex-direction:column;gap:10px;padding:14px;">
+      <div style="font-size:12px;color:var(--text-muted);">100% offline ambient audio mixer — drag any slider to layer sounds.</div>
+      ${tracks.map(([id,name,desc]) => `<div class="card" style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;"><strong>${name}</strong><span id="${win.id}-ss-${id}-v" class="badge">0%</span></div>
+        <div style="font-size:11px;color:var(--text-muted);">${desc}</div>
+        <input type="range" min="0" max="100" value="0" data-ss="${id}" style="width:100%;" />
+      </div>`).join('')}
+      <button class="btn btn-sm" id="${win.id}-ss-stop">Stop All</button>
+    </div>`;
+    body.querySelectorAll('[data-ss]').forEach(inp => inp.oninput = () => {
+      const id = inp.dataset.ss;
+      document.getElementById(`${win.id}-ss-${id}-v`).textContent = `${inp.value}%`;
+      setVol(id, inp.value);
+    });
+    document.getElementById(`${win.id}-ss-stop`).onclick = () => {
+      Object.keys(nodes).forEach(k => { try { nodes[k].stop(); } catch {} delete nodes[k]; });
+      body.querySelectorAll('[data-ss]').forEach(inp => { inp.value = 0; document.getElementById(`${win.id}-ss-${inp.dataset.ss}-v`).textContent = '0%'; });
+    };
+    win.cleanup = () => { Object.keys(nodes).forEach(k => { try { nodes[k].stop(); } catch {} delete nodes[k]; }); };
+  }
+
+  /* 44. WHAT'S NEW, PWA INSTALL & BUG REPORT HUB */
+  let deferredPwaPrompt = null;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPwaPrompt = e; });
+
+  function mountFeedback(body, win) {
+    let kind = 'bug', status = '';
+    function render() {
+      body.innerHTML = `<div style="display:flex;flex-direction:column;gap:12px;padding:14px;height:100%;overflow:auto;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:13.5px;">CRYPTED OS 15.0 — What's New</strong>
+            ${deferredPwaPrompt ? `<button class="btn btn-primary btn-sm" id="${win.id}-pwa-btn">Install App</button>` : `<span class="badge">44 Apps</span>`}
+          </div>
+          <ul style="margin:6px 0 0;padding-left:18px;font-size:12px;color:var(--text-muted);line-height:1.55;">
+            <li><strong>First-Boot OS Picker</strong> + Workspaces (Study / Gaming / Dev)</li>
+            <li><strong>Leaderboards</strong>, <strong>Soundscapes</strong> &amp; <strong>Feedback Hub</strong></li>
+            <li><strong>Global Chat</strong> cooldown &amp; delete-own-message support</li>
+            <li><strong>Mobile/Touch</strong> single-tap open &amp; responsive windows</li>
+            <li><strong>Clipboard History</strong> (<code>Ctrl+Shift+V</code>) &amp; <strong>PWA Offline Mode</strong></li>
+          </ul>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;">
+          <strong style="font-size:13px;">Report a Bug or Suggest a Feature</strong>
+          <div style="display:flex;gap:6px;">
+            ${[['bug','Bug'],['feature','Feature'],['other','Other']].map(([k,l]) => `<button class="btn btn-sm ${kind===k?'btn-primary':''}" data-fbk="${k}">${l}</button>`).join('')}
+          </div>
+          <textarea class="field" id="${win.id}-fb-msg" rows="4" placeholder="Describe what happened or your idea..."></textarea>
+          ${status ? `<div style="font-size:11.5px;color:#34d399;">${esc(status)}</div>` : ''}
+          <button class="btn btn-primary" id="${win.id}-fb-send">Send Feedback</button>
+        </div>
+      </div>`;
+      body.querySelectorAll('[data-fbk]').forEach(b => b.onclick = () => { kind = b.dataset.fbk; render(); });
+      const pwaB = document.getElementById(`${win.id}-pwa-btn`);
+      if (pwaB && deferredPwaPrompt) pwaB.onclick = async () => { deferredPwaPrompt.prompt(); deferredPwaPrompt = null; render(); };
+      document.getElementById(`${win.id}-fb-send`).onclick = async () => {
+        const msg = document.getElementById(`${win.id}-fb-msg`).value.trim();
+        if (msg.length < 3) { notify('Too short', 'Write a quick note first.'); return; }
+        const ses = sbGetSession();
+        try {
+          await sbFetch('/rest/v1/feedback_reports', {
+            method: 'POST', headers: { 'Prefer': 'return=minimal' },
+            body: JSON.stringify({
+              user_id: ses?.user?.id || null,
+              username: ses?.user?.user_metadata?.username || state.prefs.profileName || 'Guest',
+              kind, os_mode: getOsMode(), message: msg
+            })
+          }, !!ses?.access_token);
+          status = 'Thanks! Feedback sent straight to the developer.';
+          notify('Feedback Sent', 'Appreciate you testing CRYPTED OS!');
+          render();
+        } catch (e) {
+          status = 'Run updated supabase-setup.sql to enable feedback_reports table.';
+          render();
+        }
+      };
+    }
+    render();
+  }
+
+  /* FIRST-BOOT OS PICKER */
+  function showFirstBootOsPicker(force = false) {
+    if (!force && localStorage.getItem('crypted_os_picked_v1')) return;
+    const ov = document.getElementById('os-picker-overlay');
+    const grid = document.getElementById('os-picker-grid');
+    if (!ov || !grid) return;
+    const wpMap = Object.fromEntries(WALLPAPERS.map(w => [w.id, w.url]));
+    grid.innerHTML = ['crypted','macos','windows','linux'].map(mid => {
+      const m = OS_MODES[mid];
+      const barCls = mid === 'macos' ? 'dock' : (mid === 'linux' ? 'left' : '');
+      const hasTop = mid === 'macos' || mid === 'linux';
+      return `<button class="os-mode-card ${getOsMode()===mid?'active':''}" data-fbpick="${mid}">
+        <div class="os-mode-preview" style="background-image:url('${wpMap[m.defaultWp]||''}');">
+          ${hasTop?'<div class="os-mode-mini-top"></div>':''}
+          <div class="os-mode-mini-bar ${barCls}"></div>
+        </div>
+        <div style="padding:10px 12px;">
+          <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;">${OsLogo[mid](16)}<span>${esc(m.name)}</span></div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:2px;">${esc(m.subtitle)}</div>
+        </div>
+      </button>`;
+    }).join('');
+    grid.querySelectorAll('[data-fbpick]').forEach(b => b.onclick = () => {
+      localStorage.setItem('crypted_os_picked_v1', '1');
+      ov.classList.remove('open');
+      applyOsMode(b.dataset.fbpick, { applyDefaultWp: true, applyAccent: true, replayBoot: true });
+    });
+    document.getElementById('os-picker-skip').onclick = () => {
+      localStorage.setItem('crypted_os_picked_v1', '1');
+      ov.classList.remove('open');
+    };
+    ov.classList.add('open');
+  }
+
+  /* CLIPBOARD HISTORY (Ctrl+Shift+V) */
+  let osClipHistory = [];
+  try { osClipHistory = JSON.parse(localStorage.getItem('crypted_clip_hist') || '[]') || []; } catch {}
+  document.addEventListener('copy', () => {
+    const txt = String(window.getSelection?.() || '').trim();
+    if (!txt) return;
+    osClipHistory = [txt, ...osClipHistory.filter(x => x !== txt)].slice(0, 20);
+    try { localStorage.setItem('crypted_clip_hist', JSON.stringify(osClipHistory)); } catch {}
+  });
+  function openClipHistory() {
+    const ov = document.getElementById('clip-history-overlay');
+    const list = document.getElementById('clip-history-list');
+    if (!ov || !list) return;
+    list.innerHTML = osClipHistory.length
+      ? osClipHistory.map((t,i) => `<button class="btn" data-clip="${i}" style="justify-content:flex-start;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.slice(0,90))}</button>`).join('')
+      : `<div style="color:var(--text-muted);text-align:center;padding:18px;">Nothing copied yet — select text &amp; press Ctrl+C.</div>`;
+    list.querySelectorAll('[data-clip]').forEach(b => b.onclick = () => {
+      navigator.clipboard?.writeText(osClipHistory[Number(b.dataset.clip)]).catch(()=>{});
+      notify('Copied', 'Restored from Clipboard History.');
+      ov.classList.remove('open');
+    });
+    document.getElementById('clip-close-btn').onclick = () => ov.classList.remove('open');
+    document.getElementById('clip-clear-btn').onclick = () => { osClipHistory = []; localStorage.removeItem('crypted_clip_hist'); openClipHistory(); };
+    ov.classList.add('open');
+  }
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'v') {
+      e.preventDefault(); openClipHistory();
+    }
+  });
+
+  /* Register PWA Service Worker (web only) */
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+  }
+  setTimeout(() => { showFirstBootOsPicker(false); }, 4200);
+
   initFX();
   initLiveWallpapers();
   boot();
 })();
 </script>
+<div id="os-picker-overlay" aria-label="Choose your OS">
+  <div class="os-picker-modal">
+    <div style="text-align:center;margin-bottom:18px;">
+      <div style="font-size:24px;font-weight:800;letter-spacing:0.03em;">Choose Your OS Experience</div>
+      <div style="font-size:13px;color:var(--text-muted);margin-top:4px;">Pick a shell to start — you can switch anytime in Settings → OS Mode.</div>
+    </div>
+    <div id="os-picker-grid" class="os-mode-grid"></div>
+    <div style="display:flex;justify-content:center;margin-top:16px;">
+      <button class="btn btn-sm" id="os-picker-skip">Continue with current OS</button>
+    </div>
+  </div>
+</div>
+<div id="clip-history-overlay" aria-label="Clipboard History">
+  <div class="os-modal-card" style="width:min(420px,92vw);max-height:70vh;display:flex;flex-direction:column;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:14px;">Clipboard History</strong>
+      <div style="display:flex;gap:6px;">
+        <button class="btn btn-sm" id="clip-clear-btn">Clear</button>
+        <button class="btn btn-sm" id="clip-close-btn">×</button>
+      </div>
+    </div>
+    <div id="clip-history-list" style="overflow-y:auto;display:flex;flex-direction:column;gap:6px;font-size:12px;"></div>
+  </div>
+</div>
 </body>
 </html>
